@@ -30,7 +30,10 @@ class CreateCredentialsGroupPayload(BaseModel):
     display_name: Annotated[str, Field(min_length=1, strict=True, max_length=32)] = Field(
         description="Name of the group holding credentials", alias="displayName"
     )
-    __properties: ClassVar[List[str]] = ["displayName"]
+    trust_policy: Optional[Dict[str, Any]] = Field(
+        default=None, description="Trust policy for cross-account access", alias="trustPolicy"
+    )
+    __properties: ClassVar[List[str]] = ["displayName", "trustPolicy"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,5 +83,5 @@ class CreateCredentialsGroupPayload(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate({"displayName": obj.get("displayName")})
+        _obj = cls.model_validate({"displayName": obj.get("displayName"), "trustPolicy": obj.get("trustPolicy")})
         return _obj
