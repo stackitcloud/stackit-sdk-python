@@ -35,22 +35,40 @@ __all__ = [
     "ConflictErrorResponse",
     "CreateAuthenticationPayload",
     "CreateInstancePayload",
+    "CreateLegacyRunnerPayload",
+    "CreateOrganizationRunnerPayload",
     "CreateRunnerPayload",
+    "CreateUserPayload",
     "FeatureToggle",
     "Flavor",
     "GenericErrorResponse",
+    "GroupDefinition",
     "Instance",
     "InternalServerErrorResponse",
     "ListFlavors",
     "ListInstances",
+    "ListOrganizationTeams",
+    "ListOrganizations",
+    "ListUsers",
     "NotFoundErrorResponse",
+    "Organization",
+    "OrganizationTeam",
     "PatchAuthenticationPayload",
     "PatchInstancePayload",
+    "PatchLegacyRunnerPayload",
     "PatchOperation",
+    "PatchRunnerPayload",
+    "Pipelines",
     "Runner",
+    "RunnerFamily",
+    "RunnerFamilyList",
+    "RunnerList",
     "RunnerRuntime",
     "RunnerRuntimeList",
+    "TeamMappingRow",
     "UnauthorizedErrorResponse",
+    "UpdateUserPayload",
+    "User",
 ]
 
 # import apis into sdk package
@@ -85,35 +103,67 @@ from stackit.git.models.create_authentication_payload import (
 from stackit.git.models.create_instance_payload import (
     CreateInstancePayload as CreateInstancePayload,
 )
+from stackit.git.models.create_legacy_runner_payload import (
+    CreateLegacyRunnerPayload as CreateLegacyRunnerPayload,
+)
+from stackit.git.models.create_organization_runner_payload import (
+    CreateOrganizationRunnerPayload as CreateOrganizationRunnerPayload,
+)
 from stackit.git.models.create_runner_payload import (
     CreateRunnerPayload as CreateRunnerPayload,
+)
+from stackit.git.models.create_user_payload import (
+    CreateUserPayload as CreateUserPayload,
 )
 from stackit.git.models.feature_toggle import FeatureToggle as FeatureToggle
 from stackit.git.models.flavor import Flavor as Flavor
 from stackit.git.models.generic_error_response import (
     GenericErrorResponse as GenericErrorResponse,
 )
+from stackit.git.models.group_definition import GroupDefinition as GroupDefinition
 from stackit.git.models.instance import Instance as Instance
 from stackit.git.models.internal_server_error_response import (
     InternalServerErrorResponse as InternalServerErrorResponse,
 )
 from stackit.git.models.list_flavors import ListFlavors as ListFlavors
 from stackit.git.models.list_instances import ListInstances as ListInstances
+from stackit.git.models.list_organization_teams import (
+    ListOrganizationTeams as ListOrganizationTeams,
+)
+from stackit.git.models.list_organizations import ListOrganizations as ListOrganizations
+from stackit.git.models.list_users import ListUsers as ListUsers
 from stackit.git.models.not_found_error_response import (
     NotFoundErrorResponse as NotFoundErrorResponse,
 )
+from stackit.git.models.organization import Organization as Organization
+from stackit.git.models.organization_team import OrganizationTeam as OrganizationTeam
 from stackit.git.models.patch_authentication_payload import (
     PatchAuthenticationPayload as PatchAuthenticationPayload,
 )
 from stackit.git.models.patch_instance_payload import (
     PatchInstancePayload as PatchInstancePayload,
 )
+from stackit.git.models.patch_legacy_runner_payload import (
+    PatchLegacyRunnerPayload as PatchLegacyRunnerPayload,
+)
 from stackit.git.models.patch_operation import PatchOperation as PatchOperation
+from stackit.git.models.patch_runner_payload import (
+    PatchRunnerPayload as PatchRunnerPayload,
+)
+from stackit.git.models.pipelines import Pipelines as Pipelines
 from stackit.git.models.runner import Runner as Runner
+from stackit.git.models.runner_family import RunnerFamily as RunnerFamily
+from stackit.git.models.runner_family_list import RunnerFamilyList as RunnerFamilyList
+from stackit.git.models.runner_list import RunnerList as RunnerList
 from stackit.git.models.runner_runtime import RunnerRuntime as RunnerRuntime
 from stackit.git.models.runner_runtime_list import (
     RunnerRuntimeList as RunnerRuntimeList,
 )
+from stackit.git.models.team_mapping_row import TeamMappingRow as TeamMappingRow
 from stackit.git.models.unauthorized_error_response import (
     UnauthorizedErrorResponse as UnauthorizedErrorResponse,
 )
+from stackit.git.models.update_user_payload import (
+    UpdateUserPayload as UpdateUserPayload,
+)
+from stackit.git.models.user import User as User
