@@ -19,9 +19,18 @@ import pprint
 import re  # noqa: F401
 from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictBool,
+    StrictStr,
+    field_validator,
+)
 from pydantic_core import to_jsonable_python
 from typing_extensions import Annotated, Self
+
+from stackit.git.models.group_definition import GroupDefinition
 
 
 class CreateAuthenticationPayload(BaseModel):
@@ -32,8 +41,18 @@ class CreateAuthenticationPayload(BaseModel):
     auto_discover_url: Annotated[str, Field(strict=True)] = Field(
         description="The well-known configuration url to use for this authentication definition."
     )
+    auto_team_removal: Optional[StrictBool] = Field(
+        default=False, description="Whether to automatically remove users from teams when group membership is revoked."
+    )
     client_id: Annotated[str, Field(strict=True, max_length=256)] = Field(description="The IDP client id to use.")
     client_secret: StrictStr = Field(description="The IDP client secret to use.")
+    group_claim_name: Optional[StrictStr] = Field(
+        default=None,
+        description="The name of the JWT claim used to identify group memberships. Must be set together with groups.",
+    )
+    groups: Optional[List[GroupDefinition]] = Field(
+        default=None, description="Group definitions mapping IdP groups to STACKIT Git teams."
+    )
     icon_url: Optional[Annotated[str, Field(strict=True)]] = Field(
         default=None, description="The url of the icon to use for this authentication definition."
     )
@@ -46,8 +65,11 @@ class CreateAuthenticationPayload(BaseModel):
     )
     __properties: ClassVar[List[str]] = [
         "auto_discover_url",
+        "auto_team_removal",
         "client_id",
         "client_secret",
+        "group_claim_name",
+        "groups",
         "icon_url",
         "name",
         "provider",
@@ -118,6 +140,13 @@ class CreateAuthenticationPayload(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in groups (list)
+        _items = []
+        if self.groups:
+            for _item_groups in self.groups:
+                if _item_groups:
+                    _items.append(_item_groups.to_dict())
+            _dict["groups"] = _items
         return _dict
 
     @classmethod
@@ -132,8 +161,17 @@ class CreateAuthenticationPayload(BaseModel):
         _obj = cls.model_validate(
             {
                 "auto_discover_url": obj.get("auto_discover_url"),
+                "auto_team_removal": (
+                    obj.get("auto_team_removal") if obj.get("auto_team_removal") is not None else False
+                ),
                 "client_id": obj.get("client_id"),
                 "client_secret": obj.get("client_secret"),
+                "group_claim_name": obj.get("group_claim_name"),
+                "groups": (
+                    [GroupDefinition.from_dict(_item) for _item in obj["groups"]]
+                    if obj.get("groups") is not None
+                    else None
+                ),
                 "icon_url": obj.get("icon_url"),
                 "name": obj.get("name"),
                 "provider": obj.get("provider") if obj.get("provider") is not None else "openidConnect",
