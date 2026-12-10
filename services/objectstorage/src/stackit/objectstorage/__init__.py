@@ -35,6 +35,7 @@ __all__ = [
     "CreateBucketResponse",
     "CreateCredentialsGroupPayload",
     "CreateCredentialsGroupResponse",
+    "CreateTrustPolicyPayload",
     "CredentialsGroup",
     "CredentialsGroupExtended",
     "DefaultRetentionResponse",
@@ -46,6 +47,7 @@ __all__ = [
     "ErrorMessage",
     "GetBucketResponse",
     "GetCredentialsGroupResponse",
+    "GetTrustPolicyResponse",
     "HTTPValidationError",
     "ListAccessKeysResponse",
     "ListBucketsResponse",
@@ -56,7 +58,9 @@ __all__ = [
     "RateLimitError",
     "RetentionMode",
     "SetDefaultRetentionPayload",
+    "TrustPolicyResponse",
     "UpdateServicePayload",
+    "UpdateTrustPolicyPayload",
     "ValidationError",
 ]
 
@@ -95,6 +99,9 @@ from stackit.objectstorage.models.create_credentials_group_payload import (
 from stackit.objectstorage.models.create_credentials_group_response import (
     CreateCredentialsGroupResponse as CreateCredentialsGroupResponse,
 )
+from stackit.objectstorage.models.create_trust_policy_payload import (
+    CreateTrustPolicyPayload as CreateTrustPolicyPayload,
+)
 from stackit.objectstorage.models.credentials_group import (
     CredentialsGroup as CredentialsGroup,
 )
@@ -124,6 +131,9 @@ from stackit.objectstorage.models.get_bucket_response import (
 from stackit.objectstorage.models.get_credentials_group_response import (
     GetCredentialsGroupResponse as GetCredentialsGroupResponse,
 )
+from stackit.objectstorage.models.get_trust_policy_response import (
+    GetTrustPolicyResponse as GetTrustPolicyResponse,
+)
 from stackit.objectstorage.models.http_validation_error import (
     HTTPValidationError as HTTPValidationError,
 )
@@ -146,8 +156,14 @@ from stackit.objectstorage.models.retention_mode import RetentionMode as Retenti
 from stackit.objectstorage.models.set_default_retention_payload import (
     SetDefaultRetentionPayload as SetDefaultRetentionPayload,
 )
+from stackit.objectstorage.models.trust_policy_response import (
+    TrustPolicyResponse as TrustPolicyResponse,
+)
 from stackit.objectstorage.models.update_service_payload import (
     UpdateServicePayload as UpdateServicePayload,
+)
+from stackit.objectstorage.models.update_trust_policy_payload import (
+    UpdateTrustPolicyPayload as UpdateTrustPolicyPayload,
 )
 from stackit.objectstorage.models.validation_error import (
     ValidationError as ValidationError,
