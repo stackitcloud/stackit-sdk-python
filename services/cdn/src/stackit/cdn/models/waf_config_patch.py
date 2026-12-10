@@ -28,7 +28,7 @@ from stackit.cdn.models.waf_type import WafType
 
 class WafConfigPatch(BaseModel):
     """
-    Modify the WAF Configuration  ## WAF Rules You can modify the set of enabled, disabled and log-only Rules by modifying these 9 properties: - enabledRuleIds - disabledRuleIds - logOnlyRuleIds - enabledRuleGroupIds - disabledRuleGroupIds - logOnlyRuleGroupIds - enabledRuleCollectionIds - disabledRuleCollectionIds - logOnlyRuleCollectionIds  Please inquire the `WafConfig` Description on how the effective configuration is determined.  For patching, if an ID is already used in one of the properties, it will be removed (and effectively moved) to the new property. If patching multiple properties with the same ID (e.g. writing `@builtin/crs/response` to `logOnlyRuleCollectionIds` and `enabledRuleCollectionIds`), the request will be rejected with a 400.
+    Modify the WAF Configuration  ## WAF Rules You can modify the set of enabled, disabled and log-only Rules by modifying these 9 properties: - enabledRuleIds - disabledRuleIds - logOnlyRuleIds - enabledRuleGroupIds - disabledRuleGroupIds - logOnlyRuleGroupIds - enabledRuleCollectionIds - disabledRuleCollectionIds - logOnlyRuleCollectionIds  Please inquire the `WafConfig` Description on how the effective configuration is determined.  For patching, if an ID is already used in one of the properties, it will be removed (and effectively moved) to the new property. If patching multiple properties with the same ID (e.g. writing `@builtin/crs/response` to `logOnlyRuleCollectionIds` and `enabledRuleCollectionIds`), the request will be rejected with a 400.  **Custom WAF Rules:** Custom rules can be moved between `enabledRuleIds`, `logOnlyRuleIds`, and `disabledRuleIds`. Moving a custom rule to `disabledRuleIds` deactivates it on the distribution.
     """  # noqa: E501
 
     allowed_http_methods: Optional[Annotated[List[StrictStr], Field(min_length=1)]] = Field(
@@ -48,7 +48,7 @@ class WafConfigPatch(BaseModel):
     )
     disabled_rule_ids: Optional[List[StrictStr]] = Field(
         default=None,
-        description="Ids of WAF Rules that are **explicitly** disabled for this distribution. ",
+        description="Ids of WAF Rules that are **explicitly** disabled for this distribution. - **Built-in Rules (OWASP CRS):** Overrides parent Rule Group and Collection selectors to exclude false positives. - **Custom Rules (UUIDs):** Deactivates the custom rule on this distribution (unbinding it from the distribution, removing it from the CDN edge, and freeing up distribution custom rule quota). ",
         alias="disabledRuleIds",
     )
     enabled_rule_collection_ids: Optional[List[StrictStr]] = Field(
@@ -59,7 +59,7 @@ class WafConfigPatch(BaseModel):
     )
     enabled_rule_ids: Optional[List[StrictStr]] = Field(
         default=None,
-        description="Ids of WAF Rules that are **explicitly** enabled for this distribution. ",
+        description="Ids of WAF Rules that are **explicitly** enabled for this distribution. Custom rule UUIDs placed here **block** matching requests (`PREMIUM` tier only; max 10 active custom rules across `enabledRuleIds` and `logOnlyRuleIds`). ",
         alias="enabledRuleIds",
     )
     log_only_rule_collection_ids: Optional[List[StrictStr]] = Field(
@@ -70,7 +70,7 @@ class WafConfigPatch(BaseModel):
     )
     log_only_rule_ids: Optional[List[StrictStr]] = Field(
         default=None,
-        description="Ids of WAF Rules that are **explicitly** marked as Log Only for this distribution. ",
+        description="Ids of WAF Rules that are **explicitly** marked as Log Only for this distribution. Custom rule UUIDs placed here **log** matching requests without blocking (`PREMIUM` tier only; counts toward the 10-active-custom-rule limit). ",
         alias="logOnlyRuleIds",
     )
     mode: Optional[WafMode] = None
