@@ -31,9 +31,12 @@ class CreateCustomRule(BaseModel):
     """  # noqa: E501
 
     behavior: Behavior
-    conditions: List[Condition] = Field(description="[HINT] Order matters! First condition match triggers execution.")
+    conditions: List[Condition] = Field(
+        description="Conjunctive (AND) list of checks against the request. The rule's behavior is applied only when every condition matches; an empty list is rejected."
+    )
     description: Optional[StrictStr] = Field(
-        default=None, description="A clear description explaining the threat vector or criteria addressed by this rule."
+        default=None,
+        description="Human-readable intent of the rule (threat vector, whitelist reason, ticket reference, ...). Not evaluated by the engine; surfaces in the API and in dashboards to aid review.",
     )
     __properties: ClassVar[List[str]] = ["behavior", "conditions", "description"]
 
