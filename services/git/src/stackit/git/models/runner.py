@@ -23,7 +23,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from pydantic_core import to_jsonable_python
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 
 class Runner(BaseModel):
@@ -32,10 +32,17 @@ class Runner(BaseModel):
     """  # noqa: E501
 
     created_at: datetime
+    family_name: Optional[StrictStr] = Field(
+        default=None, description="The runner's job family name.", alias="familyName"
+    )
     id: UUID
     labels: List[StrictStr]
+    organization: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=40)]] = Field(
+        default=None,
+        description="Forgejo organization name (slug, matching `Organization.name`) the runner is scoped to; omitted for global runners. Must not contain `..` or spaces.",
+    )
     status: StrictStr = Field(description="The current status of the runner.")
-    __properties: ClassVar[List[str]] = ["created_at", "id", "labels", "status"]
+    __properties: ClassVar[List[str]] = ["created_at", "familyName", "id", "labels", "organization", "status"]
 
     @field_validator("created_at", mode="before")
     def created_at_change_year_zero_to_one(cls, value):
@@ -48,6 +55,19 @@ class Runner(BaseModel):
             ):
                 # Workaround: Replace "0000" with "0001"
                 return "0001" + value[4:]  # Take "0001" and append the rest of the string
+        return value
+
+    @field_validator("organization")
+    def organization_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$", value):
+            raise ValueError(r"must validate the regular expression /^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$/")
         return value
 
     model_config = ConfigDict(
@@ -101,8 +121,10 @@ class Runner(BaseModel):
         _obj = cls.model_validate(
             {
                 "created_at": obj.get("created_at"),
+                "familyName": obj.get("familyName"),
                 "id": obj.get("id"),
                 "labels": obj.get("labels"),
+                "organization": obj.get("organization"),
                 "status": obj.get("status"),
             }
         )
