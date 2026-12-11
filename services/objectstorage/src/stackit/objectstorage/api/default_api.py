@@ -33,6 +33,9 @@ from stackit.objectstorage.models.create_credentials_group_payload import (
 from stackit.objectstorage.models.create_credentials_group_response import (
     CreateCredentialsGroupResponse,
 )
+from stackit.objectstorage.models.create_trust_policy_payload import (
+    CreateTrustPolicyPayload,
+)
 from stackit.objectstorage.models.default_retention_response import (
     DefaultRetentionResponse,
 )
@@ -50,6 +53,9 @@ from stackit.objectstorage.models.get_bucket_response import GetBucketResponse
 from stackit.objectstorage.models.get_credentials_group_response import (
     GetCredentialsGroupResponse,
 )
+from stackit.objectstorage.models.get_trust_policy_response import (
+    GetTrustPolicyResponse,
+)
 from stackit.objectstorage.models.list_access_keys_response import (
     ListAccessKeysResponse,
 )
@@ -61,7 +67,11 @@ from stackit.objectstorage.models.project_status import ProjectStatus
 from stackit.objectstorage.models.set_default_retention_payload import (
     SetDefaultRetentionPayload,
 )
+from stackit.objectstorage.models.trust_policy_response import TrustPolicyResponse
 from stackit.objectstorage.models.update_service_payload import UpdateServicePayload
+from stackit.objectstorage.models.update_trust_policy_payload import (
+    UpdateTrustPolicyPayload,
+)
 from stackit.objectstorage.rest import RESTResponseType
 
 
@@ -1212,6 +1222,303 @@ class DefaultApi:
         return self.api_client.param_serialize(
             method="POST",
             resource_path="/v2/project/{projectId}/regions/{region}/credentials-group",
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth,
+        )
+
+    @validate_call
+    def create_trust_policy(
+        self,
+        project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
+        region: Annotated[StrictStr, Field(description="STACKIT Region")],
+        group_id: Annotated[StrictStr, Field(description="Id of the credentials group")],
+        create_trust_policy_payload: CreateTrustPolicyPayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TrustPolicyResponse:
+        """Create Trust Policy
+
+        Create a trust policy for a credentials group. Fails if a trust policy already exists. Use PUT to update an existing policy.
+
+        :param project_id: STACKIT project ID (required)
+        :type project_id: str
+        :param region: STACKIT Region (required)
+        :type region: str
+        :param group_id: Id of the credentials group (required)
+        :type group_id: str
+        :param create_trust_policy_payload: (required)
+        :type create_trust_policy_payload: CreateTrustPolicyPayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _param = self._create_trust_policy_serialize(
+            project_id=project_id,
+            region=region,
+            group_id=group_id,
+            create_trust_policy_payload=create_trust_policy_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index,
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "201": "TrustPolicyResponse",
+            "403": "ErrorMessage",
+            "404": "ErrorMessage",
+            "409": "ErrorMessage",
+            "422": "ErrorMessage",
+            "429": "RateLimitError",
+            "500": "ErrorMessage",
+        }
+        response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+    @validate_call
+    def create_trust_policy_with_http_info(
+        self,
+        project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
+        region: Annotated[StrictStr, Field(description="STACKIT Region")],
+        group_id: Annotated[StrictStr, Field(description="Id of the credentials group")],
+        create_trust_policy_payload: CreateTrustPolicyPayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TrustPolicyResponse]:
+        """Create Trust Policy
+
+        Create a trust policy for a credentials group. Fails if a trust policy already exists. Use PUT to update an existing policy.
+
+        :param project_id: STACKIT project ID (required)
+        :type project_id: str
+        :param region: STACKIT Region (required)
+        :type region: str
+        :param group_id: Id of the credentials group (required)
+        :type group_id: str
+        :param create_trust_policy_payload: (required)
+        :type create_trust_policy_payload: CreateTrustPolicyPayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _param = self._create_trust_policy_serialize(
+            project_id=project_id,
+            region=region,
+            group_id=group_id,
+            create_trust_policy_payload=create_trust_policy_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index,
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "201": "TrustPolicyResponse",
+            "403": "ErrorMessage",
+            "404": "ErrorMessage",
+            "409": "ErrorMessage",
+            "422": "ErrorMessage",
+            "429": "RateLimitError",
+            "500": "ErrorMessage",
+        }
+        response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+    @validate_call
+    def create_trust_policy_without_preload_content(
+        self,
+        project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
+        region: Annotated[StrictStr, Field(description="STACKIT Region")],
+        group_id: Annotated[StrictStr, Field(description="Id of the credentials group")],
+        create_trust_policy_payload: CreateTrustPolicyPayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Create Trust Policy
+
+        Create a trust policy for a credentials group. Fails if a trust policy already exists. Use PUT to update an existing policy.
+
+        :param project_id: STACKIT project ID (required)
+        :type project_id: str
+        :param region: STACKIT Region (required)
+        :type region: str
+        :param group_id: Id of the credentials group (required)
+        :type group_id: str
+        :param create_trust_policy_payload: (required)
+        :type create_trust_policy_payload: CreateTrustPolicyPayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _param = self._create_trust_policy_serialize(
+            project_id=project_id,
+            region=region,
+            group_id=group_id,
+            create_trust_policy_payload=create_trust_policy_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index,
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "201": "TrustPolicyResponse",
+            "403": "ErrorMessage",
+            "404": "ErrorMessage",
+            "409": "ErrorMessage",
+            "422": "ErrorMessage",
+            "429": "RateLimitError",
+            "500": "ErrorMessage",
+        }
+        response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
+        return response_data.response
+
+    def _create_trust_policy_serialize(
+        self,
+        project_id,
+        region,
+        group_id,
+        create_trust_policy_payload,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {}
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if project_id is not None:
+            _path_params["projectId"] = project_id
+        if region is not None:
+            _path_params["region"] = region
+        if group_id is not None:
+            _path_params["groupId"] = group_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if create_trust_policy_payload is not None:
+            _body_params = create_trust_policy_payload
+
+        # set the HTTP header `Accept`
+        if "Accept" not in _header_params:
+            _header_params["Accept"] = self.api_client.select_header_accept(["application/json"])
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params["Content-Type"] = _content_type
+        else:
+            _default_content_type = self.api_client.select_header_content_type(["application/json"])
+            if _default_content_type is not None:
+                _header_params["Content-Type"] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = []
+
+        return self.api_client.param_serialize(
+            method="POST",
+            resource_path="/v2/project/{projectId}/regions/{region}/credentials-group/{groupId}/trust-policy",
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -2581,6 +2888,274 @@ class DefaultApi:
         return self.api_client.param_serialize(
             method="DELETE",
             resource_path="/v2/project/{projectId}/regions/{region}/bucket/{bucketName}/default-retention",
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth,
+        )
+
+    @validate_call
+    def delete_trust_policy(
+        self,
+        project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
+        region: Annotated[StrictStr, Field(description="STACKIT Region")],
+        group_id: Annotated[StrictStr, Field(description="Id of the credentials group")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TrustPolicyResponse:
+        """Delete Trust Policy
+
+        Delete the trust policy for a credentials group
+
+        :param project_id: STACKIT project ID (required)
+        :type project_id: str
+        :param region: STACKIT Region (required)
+        :type region: str
+        :param group_id: Id of the credentials group (required)
+        :type group_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _param = self._delete_trust_policy_serialize(
+            project_id=project_id,
+            region=region,
+            group_id=group_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index,
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "200": "TrustPolicyResponse",
+            "403": "ErrorMessage",
+            "404": "ErrorMessage",
+            "429": "RateLimitError",
+            "500": "ErrorMessage",
+        }
+        response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+    @validate_call
+    def delete_trust_policy_with_http_info(
+        self,
+        project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
+        region: Annotated[StrictStr, Field(description="STACKIT Region")],
+        group_id: Annotated[StrictStr, Field(description="Id of the credentials group")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TrustPolicyResponse]:
+        """Delete Trust Policy
+
+        Delete the trust policy for a credentials group
+
+        :param project_id: STACKIT project ID (required)
+        :type project_id: str
+        :param region: STACKIT Region (required)
+        :type region: str
+        :param group_id: Id of the credentials group (required)
+        :type group_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _param = self._delete_trust_policy_serialize(
+            project_id=project_id,
+            region=region,
+            group_id=group_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index,
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "200": "TrustPolicyResponse",
+            "403": "ErrorMessage",
+            "404": "ErrorMessage",
+            "429": "RateLimitError",
+            "500": "ErrorMessage",
+        }
+        response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+    @validate_call
+    def delete_trust_policy_without_preload_content(
+        self,
+        project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
+        region: Annotated[StrictStr, Field(description="STACKIT Region")],
+        group_id: Annotated[StrictStr, Field(description="Id of the credentials group")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Delete Trust Policy
+
+        Delete the trust policy for a credentials group
+
+        :param project_id: STACKIT project ID (required)
+        :type project_id: str
+        :param region: STACKIT Region (required)
+        :type region: str
+        :param group_id: Id of the credentials group (required)
+        :type group_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _param = self._delete_trust_policy_serialize(
+            project_id=project_id,
+            region=region,
+            group_id=group_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index,
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "200": "TrustPolicyResponse",
+            "403": "ErrorMessage",
+            "404": "ErrorMessage",
+            "429": "RateLimitError",
+            "500": "ErrorMessage",
+        }
+        response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
+        return response_data.response
+
+    def _delete_trust_policy_serialize(
+        self,
+        project_id,
+        region,
+        group_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {}
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if project_id is not None:
+            _path_params["projectId"] = project_id
+        if region is not None:
+            _path_params["region"] = region
+        if group_id is not None:
+            _path_params["groupId"] = group_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+        # set the HTTP header `Accept`
+        if "Accept" not in _header_params:
+            _header_params["Accept"] = self.api_client.select_header_accept(["application/json"])
+
+        # authentication setting
+        _auth_settings: List[str] = []
+
+        return self.api_client.param_serialize(
+            method="DELETE",
+            resource_path="/v2/project/{projectId}/regions/{region}/credentials-group/{groupId}/trust-policy",
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -4452,6 +5027,274 @@ class DefaultApi:
         )
 
     @validate_call
+    def get_trust_policy(
+        self,
+        project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
+        region: Annotated[StrictStr, Field(description="STACKIT Region")],
+        group_id: Annotated[StrictStr, Field(description="Id of the credentials group")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> GetTrustPolicyResponse:
+        """Get Trust Policy
+
+        Get the trust policy for a credentials group
+
+        :param project_id: STACKIT project ID (required)
+        :type project_id: str
+        :param region: STACKIT Region (required)
+        :type region: str
+        :param group_id: Id of the credentials group (required)
+        :type group_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _param = self._get_trust_policy_serialize(
+            project_id=project_id,
+            region=region,
+            group_id=group_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index,
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "200": "GetTrustPolicyResponse",
+            "403": "ErrorMessage",
+            "404": "ErrorMessage",
+            "429": "RateLimitError",
+            "500": "ErrorMessage",
+        }
+        response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+    @validate_call
+    def get_trust_policy_with_http_info(
+        self,
+        project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
+        region: Annotated[StrictStr, Field(description="STACKIT Region")],
+        group_id: Annotated[StrictStr, Field(description="Id of the credentials group")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[GetTrustPolicyResponse]:
+        """Get Trust Policy
+
+        Get the trust policy for a credentials group
+
+        :param project_id: STACKIT project ID (required)
+        :type project_id: str
+        :param region: STACKIT Region (required)
+        :type region: str
+        :param group_id: Id of the credentials group (required)
+        :type group_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _param = self._get_trust_policy_serialize(
+            project_id=project_id,
+            region=region,
+            group_id=group_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index,
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "200": "GetTrustPolicyResponse",
+            "403": "ErrorMessage",
+            "404": "ErrorMessage",
+            "429": "RateLimitError",
+            "500": "ErrorMessage",
+        }
+        response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+    @validate_call
+    def get_trust_policy_without_preload_content(
+        self,
+        project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
+        region: Annotated[StrictStr, Field(description="STACKIT Region")],
+        group_id: Annotated[StrictStr, Field(description="Id of the credentials group")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get Trust Policy
+
+        Get the trust policy for a credentials group
+
+        :param project_id: STACKIT project ID (required)
+        :type project_id: str
+        :param region: STACKIT Region (required)
+        :type region: str
+        :param group_id: Id of the credentials group (required)
+        :type group_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _param = self._get_trust_policy_serialize(
+            project_id=project_id,
+            region=region,
+            group_id=group_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index,
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "200": "GetTrustPolicyResponse",
+            "403": "ErrorMessage",
+            "404": "ErrorMessage",
+            "429": "RateLimitError",
+            "500": "ErrorMessage",
+        }
+        response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
+        return response_data.response
+
+    def _get_trust_policy_serialize(
+        self,
+        project_id,
+        region,
+        group_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {}
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if project_id is not None:
+            _path_params["projectId"] = project_id
+        if region is not None:
+            _path_params["region"] = region
+        if group_id is not None:
+            _path_params["groupId"] = group_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+        # set the HTTP header `Accept`
+        if "Accept" not in _header_params:
+            _header_params["Accept"] = self.api_client.select_header_accept(["application/json"])
+
+        # authentication setting
+        _auth_settings: List[str] = []
+
+        return self.api_client.param_serialize(
+            method="GET",
+            resource_path="/v2/project/{projectId}/regions/{region}/credentials-group/{groupId}/trust-policy",
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth,
+        )
+
+    @validate_call
     def list_access_keys(
         self,
         project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
@@ -5812,6 +6655,300 @@ class DefaultApi:
         return self.api_client.param_serialize(
             method="PUT",
             resource_path="/v2/project/{projectId}/regions/{region}",
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth,
+        )
+
+    @validate_call
+    def update_trust_policy(
+        self,
+        project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
+        region: Annotated[StrictStr, Field(description="STACKIT Region")],
+        group_id: Annotated[StrictStr, Field(description="Id of the credentials group")],
+        update_trust_policy_payload: UpdateTrustPolicyPayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> TrustPolicyResponse:
+        """Update Trust Policy
+
+        Set or update the trust policy for a credentials group
+
+        :param project_id: STACKIT project ID (required)
+        :type project_id: str
+        :param region: STACKIT Region (required)
+        :type region: str
+        :param group_id: Id of the credentials group (required)
+        :type group_id: str
+        :param update_trust_policy_payload: (required)
+        :type update_trust_policy_payload: UpdateTrustPolicyPayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _param = self._update_trust_policy_serialize(
+            project_id=project_id,
+            region=region,
+            group_id=group_id,
+            update_trust_policy_payload=update_trust_policy_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index,
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "200": "TrustPolicyResponse",
+            "403": "ErrorMessage",
+            "404": "ErrorMessage",
+            "422": "ErrorMessage",
+            "429": "RateLimitError",
+            "500": "ErrorMessage",
+        }
+        response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+    @validate_call
+    def update_trust_policy_with_http_info(
+        self,
+        project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
+        region: Annotated[StrictStr, Field(description="STACKIT Region")],
+        group_id: Annotated[StrictStr, Field(description="Id of the credentials group")],
+        update_trust_policy_payload: UpdateTrustPolicyPayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[TrustPolicyResponse]:
+        """Update Trust Policy
+
+        Set or update the trust policy for a credentials group
+
+        :param project_id: STACKIT project ID (required)
+        :type project_id: str
+        :param region: STACKIT Region (required)
+        :type region: str
+        :param group_id: Id of the credentials group (required)
+        :type group_id: str
+        :param update_trust_policy_payload: (required)
+        :type update_trust_policy_payload: UpdateTrustPolicyPayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _param = self._update_trust_policy_serialize(
+            project_id=project_id,
+            region=region,
+            group_id=group_id,
+            update_trust_policy_payload=update_trust_policy_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index,
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "200": "TrustPolicyResponse",
+            "403": "ErrorMessage",
+            "404": "ErrorMessage",
+            "422": "ErrorMessage",
+            "429": "RateLimitError",
+            "500": "ErrorMessage",
+        }
+        response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+    @validate_call
+    def update_trust_policy_without_preload_content(
+        self,
+        project_id: Annotated[StrictStr, Field(description="STACKIT project ID")],
+        region: Annotated[StrictStr, Field(description="STACKIT Region")],
+        group_id: Annotated[StrictStr, Field(description="Id of the credentials group")],
+        update_trust_policy_payload: UpdateTrustPolicyPayload,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[Annotated[StrictFloat, Field(gt=0)], Annotated[StrictFloat, Field(gt=0)]],
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Update Trust Policy
+
+        Set or update the trust policy for a credentials group
+
+        :param project_id: STACKIT project ID (required)
+        :type project_id: str
+        :param region: STACKIT Region (required)
+        :type region: str
+        :param group_id: Id of the credentials group (required)
+        :type group_id: str
+        :param update_trust_policy_payload: (required)
+        :type update_trust_policy_payload: UpdateTrustPolicyPayload
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """  # noqa: E501
+
+        _param = self._update_trust_policy_serialize(
+            project_id=project_id,
+            region=region,
+            group_id=group_id,
+            update_trust_policy_payload=update_trust_policy_payload,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index,
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            "200": "TrustPolicyResponse",
+            "403": "ErrorMessage",
+            "404": "ErrorMessage",
+            "422": "ErrorMessage",
+            "429": "RateLimitError",
+            "500": "ErrorMessage",
+        }
+        response_data = self.api_client.call_api(*_param, _request_timeout=_request_timeout)
+        return response_data.response
+
+    def _update_trust_policy_serialize(
+        self,
+        project_id,
+        region,
+        group_id,
+        update_trust_policy_payload,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {}
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if project_id is not None:
+            _path_params["projectId"] = project_id
+        if region is not None:
+            _path_params["region"] = region
+        if group_id is not None:
+            _path_params["groupId"] = group_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if update_trust_policy_payload is not None:
+            _body_params = update_trust_policy_payload
+
+        # set the HTTP header `Accept`
+        if "Accept" not in _header_params:
+            _header_params["Accept"] = self.api_client.select_header_accept(["application/json"])
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params["Content-Type"] = _content_type
+        else:
+            _default_content_type = self.api_client.select_header_content_type(["application/json"])
+            if _default_content_type is not None:
+                _header_params["Content-Type"] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = []
+
+        return self.api_client.param_serialize(
+            method="PUT",
+            resource_path="/v2/project/{projectId}/regions/{region}/credentials-group/{groupId}/trust-policy",
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

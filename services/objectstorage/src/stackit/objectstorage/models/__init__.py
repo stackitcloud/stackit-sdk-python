@@ -29,6 +29,9 @@ from stackit.objectstorage.models.create_credentials_group_payload import (
 from stackit.objectstorage.models.create_credentials_group_response import (
     CreateCredentialsGroupResponse,
 )
+from stackit.objectstorage.models.create_trust_policy_payload import (
+    CreateTrustPolicyPayload,
+)
 from stackit.objectstorage.models.credentials_group import CredentialsGroup
 from stackit.objectstorage.models.credentials_group_extended import (
     CredentialsGroupExtended,
@@ -52,6 +55,9 @@ from stackit.objectstorage.models.get_bucket_response import GetBucketResponse
 from stackit.objectstorage.models.get_credentials_group_response import (
     GetCredentialsGroupResponse,
 )
+from stackit.objectstorage.models.get_trust_policy_response import (
+    GetTrustPolicyResponse,
+)
 from stackit.objectstorage.models.http_validation_error import HTTPValidationError
 from stackit.objectstorage.models.list_access_keys_response import (
     ListAccessKeysResponse,
@@ -68,5 +74,9 @@ from stackit.objectstorage.models.retention_mode import RetentionMode
 from stackit.objectstorage.models.set_default_retention_payload import (
     SetDefaultRetentionPayload,
 )
+from stackit.objectstorage.models.trust_policy_response import TrustPolicyResponse
 from stackit.objectstorage.models.update_service_payload import UpdateServicePayload
+from stackit.objectstorage.models.update_trust_policy_payload import (
+    UpdateTrustPolicyPayload,
+)
 from stackit.objectstorage.models.validation_error import ValidationError

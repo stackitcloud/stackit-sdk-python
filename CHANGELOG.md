@@ -1,3 +1,8 @@
+## Release (2026-MM-DD)
+- `objectstorage`
+  - [v1.10.0](services/objectstorage/CHANGELOG.md#v110)
+    - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policies
+
 ## Release (2026-12-10)
 
 - `core`:
