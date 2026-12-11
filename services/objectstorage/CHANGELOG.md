@@ -1,3 +1,6 @@
+## v1.10.0
+- **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policies
+
 ## v1.9.0
 - **Feature:** New field `TrustPolicy` in `CreateCredentialsGroupPayload` model
 
