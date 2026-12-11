@@ -17,6 +17,9 @@ from stackit.cdn.models.bucket_backend import BucketBackend
 from stackit.cdn.models.bucket_backend_create import BucketBackendCreate
 from stackit.cdn.models.bucket_backend_patch import BucketBackendPatch
 from stackit.cdn.models.bucket_credentials import BucketCredentials
+from stackit.cdn.models.cache_config import CacheConfig
+from stackit.cdn.models.cache_config_create import CacheConfigCreate
+from stackit.cdn.models.cache_config_patch import CacheConfigPatch
 from stackit.cdn.models.config import Config
 from stackit.cdn.models.config_backend import ConfigBackend
 from stackit.cdn.models.config_log_sink import ConfigLogSink
@@ -31,6 +34,10 @@ from stackit.cdn.models.create_distribution_payload_log_sink import (
     CreateDistributionPayloadLogSink,
 )
 from stackit.cdn.models.create_distribution_response import CreateDistributionResponse
+from stackit.cdn.models.create_waf_custom_rule_payload import CreateWafCustomRulePayload
+from stackit.cdn.models.create_waf_custom_rule_response import (
+    CreateWafCustomRuleResponse,
+)
 from stackit.cdn.models.custom_domain import CustomDomain
 from stackit.cdn.models.delete_custom_domain_response import DeleteCustomDomainResponse
 from stackit.cdn.models.delete_distribution_response import DeleteDistributionResponse
@@ -80,11 +87,13 @@ from stackit.cdn.models.get_logs_search_filters_response_datacenter_block_item i
     GetLogsSearchFiltersResponseDatacenterBlockItem,
 )
 from stackit.cdn.models.get_statistics_response import GetStatisticsResponse
+from stackit.cdn.models.get_waf_custom_rule_response import GetWafCustomRuleResponse
 from stackit.cdn.models.http_backend import HttpBackend
 from stackit.cdn.models.http_backend_create import HttpBackendCreate
 from stackit.cdn.models.http_backend_patch import HttpBackendPatch
 from stackit.cdn.models.list_distributions_response import ListDistributionsResponse
 from stackit.cdn.models.list_waf_collections_response import ListWafCollectionsResponse
+from stackit.cdn.models.list_waf_custom_rules_response import ListWafCustomRulesResponse
 from stackit.cdn.models.loki_log_sink import LokiLogSink
 from stackit.cdn.models.loki_log_sink_create import LokiLogSinkCreate
 from stackit.cdn.models.loki_log_sink_credentials import LokiLogSinkCredentials
@@ -93,8 +102,25 @@ from stackit.cdn.models.match_condition import MatchCondition
 from stackit.cdn.models.matcher import Matcher
 from stackit.cdn.models.optimizer import Optimizer
 from stackit.cdn.models.optimizer_patch import OptimizerPatch
+from stackit.cdn.models.otlp_log_sink import OtlpLogSink
+from stackit.cdn.models.otlp_log_sink_basic_credentials import (
+    OtlpLogSinkBasicCredentials,
+)
+from stackit.cdn.models.otlp_log_sink_bearer_credentials import (
+    OtlpLogSinkBearerCredentials,
+)
+from stackit.cdn.models.otlp_log_sink_create import OtlpLogSinkCreate
+from stackit.cdn.models.otlp_log_sink_create_credentials import (
+    OtlpLogSinkCreateCredentials,
+)
+from stackit.cdn.models.otlp_log_sink_patch import OtlpLogSinkPatch
+from stackit.cdn.models.otlp_log_sink_patch_credentials import (
+    OtlpLogSinkPatchCredentials,
+)
 from stackit.cdn.models.patch_distribution_payload import PatchDistributionPayload
 from stackit.cdn.models.patch_distribution_response import PatchDistributionResponse
+from stackit.cdn.models.patch_waf_custom_rule_payload import PatchWafCustomRulePayload
+from stackit.cdn.models.patch_waf_custom_rule_response import PatchWafCustomRuleResponse
 from stackit.cdn.models.purge_cache_payload import PurgeCachePayload
 from stackit.cdn.models.put_custom_domain_custom_certificate import (
     PutCustomDomainCustomCertificate,
@@ -118,6 +144,20 @@ from stackit.cdn.models.tls_config import TlsConfig
 from stackit.cdn.models.tls_config_patch import TlsConfigPatch
 from stackit.cdn.models.waf_config import WafConfig
 from stackit.cdn.models.waf_config_patch import WafConfigPatch
+from stackit.cdn.models.waf_custom_rule import WafCustomRule
+from stackit.cdn.models.waf_custom_rule_condition import WafCustomRuleCondition
+from stackit.cdn.models.waf_custom_rule_operator import WafCustomRuleOperator
+from stackit.cdn.models.waf_custom_rule_predefined_header import (
+    WafCustomRulePredefinedHeader,
+)
+from stackit.cdn.models.waf_custom_rule_request_header import WafCustomRuleRequestHeader
+from stackit.cdn.models.waf_custom_rule_simple_variable import (
+    WafCustomRuleSimpleVariable,
+)
+from stackit.cdn.models.waf_custom_rule_transformation import (
+    WafCustomRuleTransformation,
+)
+from stackit.cdn.models.waf_custom_rule_variable import WafCustomRuleVariable
 from stackit.cdn.models.waf_mode import WafMode
 from stackit.cdn.models.waf_paranoia_level import WafParanoiaLevel
 from stackit.cdn.models.waf_rule import WafRule
