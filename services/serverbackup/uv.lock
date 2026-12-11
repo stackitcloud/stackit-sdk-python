@@ -507,15 +507,15 @@ wheels = [
 
 [[package]]
 name = "flake8-bugbear"
-version = "26.11.22"
+version = "26.12.10"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
     { name = "flake8" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/26/b4/2d6c97486396d8ab985537ce01de9048cff21b6c3f9d0029d261e1017132/flake8_bugbear-26.11.22.tar.gz", hash = "sha256:df1a764570a3047deb99c6c1309679277815ef48d7c9dada7e04973e2b327a10", size = 148709, upload-time = "2026-11-22T14:25:52.305Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/26/af/3ab5298819ec4308aabae5057ce1448f721898516225338293e29ddb2cb6/flake8_bugbear-26.12.10.tar.gz", hash = "sha256:8ee396bc0cbc684901a6819f6fa75b857127b5c81379c52a7e3382ede668e3ef", size = 160291, upload-time = "2026-12-10T14:51:17.598Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/46/ba/da7d4108baed185aecfc0c8cc8e64b2964f92a1897d3310b79c168ac94d3/flake8_bugbear-26.11.22-py3-none-any.whl", hash = "sha256:bc10d62be1dc512dc7825ee34c20492425370b209e47fb09a1dedd29eba49aca", size = 65763, upload-time = "2026-11-22T14:25:51.217Z" },
+    { url = "https://files.pythonhosted.org/packages/65/6d/1a2b531d92f6c3a6ab506b716d12e637b176c7c837715a79ef1dba5c7b3a/flake8_bugbear-26.12.10-py3-none-any.whl", hash = "sha256:efa163e8a7bb83ee2dfdec05dc710de3be856ead94f3e27f2fd7cd6e8574d334", size = 69981, upload-time = "2026-12-10T14:51:16.268Z" },
 ]
 
 [[package]]
@@ -567,11 +567,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/dd/57/a173e3eb86072b7ee
 
 [[package]]
 name = "idna"
-version = "3.21"
+version = "3.22"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz", hash = "sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb", size = 225738, upload-time = "2026-12-04T01:41:56.416Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz", hash = "sha256:136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed", size = 227462, upload-time = "2026-12-10T23:00:32.737Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl", hash = "sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7", size = 69750, upload-time = "2026-12-04T01:41:55.252Z" },
+    { url = "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl", hash = "sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4", size = 70668, upload-time = "2026-12-10T23:00:31.536Z" },
 ]
 
 [[package]]
