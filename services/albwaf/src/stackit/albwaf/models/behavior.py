@@ -38,11 +38,11 @@ class Behavior(BaseModel):
     action: Action
     log: Optional[StrictBool] = Field(
         default=None,
-        description="Determines whether an entry should be generated in the security ledger upon a rule hit.",
+        description="Static text or dynamic SecLang macro expansions (e.g., %{MATCHED_VAR}, runtime engine/transaction variables) logged with each rule match (maps to SecLang logdata). Surfacing runtime values alongside threat or whitelist context speeds up operator triage. Ignored when log is false.",
     )
     log_msg: Optional[StrictStr] = Field(
         default=None,
-        description="Custom notification message string mapped to underlying logdata contexts.",
+        description="Free-form message attached to every security-log entry produced by this rule (maps to SecLang `logdata`). Use it to describe the threat or whitelist intent so operators can triage hits quickly. Ignored when `log` is false.",
         alias="logMsg",
     )
     __properties: ClassVar[List[str]] = ["action", "log", "logMsg"]
