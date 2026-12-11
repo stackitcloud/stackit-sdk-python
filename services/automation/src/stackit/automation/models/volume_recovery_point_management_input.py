@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import pprint
+import re  # noqa: F401
 from typing import Any, ClassVar, Dict, List, Optional, Set
 
 from pydantic import (
@@ -24,9 +25,10 @@ from pydantic import (
     Field,
     StrictBool,
     StrictStr,
+    field_validator,
 )
 from pydantic_core import to_jsonable_python
-from typing_extensions import Self
+from typing_extensions import Annotated, Self
 
 from stackit.automation.models.snapshot_retention_policy import SnapshotRetentionPolicy
 
@@ -39,15 +41,32 @@ class VolumeRecoveryPointManagementInput(BaseModel):
     inherit_volume_labels: Optional[StrictBool] = Field(default=False, alias="inheritVolumeLabels")
     kind: StrictStr
     recovery_point_labels: Optional[Dict[str, StrictStr]] = Field(default=None, alias="recoveryPointLabels")
+    recovery_point_name: Optional[Annotated[str, Field(strict=True, max_length=127)]] = Field(
+        default=None, alias="recoveryPointName"
+    )
     snapshot_retention_policy: SnapshotRetentionPolicy = Field(alias="snapshotRetentionPolicy")
     volume_label_selector: Optional[StrictStr] = Field(default=None, alias="volumeLabelSelector")
     __properties: ClassVar[List[str]] = [
         "inheritVolumeLabels",
         "kind",
         "recoveryPointLabels",
+        "recoveryPointName",
         "snapshotRetentionPolicy",
         "volumeLabelSelector",
     ]
+
+    @field_validator("recovery_point_name")
+    def recovery_point_name_validate_regular_expression(cls, value):
+        """Validates the regular expression"""
+        if value is None:
+            return value
+
+        if not isinstance(value, str):
+            value = str(value)
+
+        if not re.match(r"^[A-Za-z0-9]+([ \/._-]*[A-Za-z0-9]+)*$", value):
+            raise ValueError(r"must validate the regular expression /^[A-Za-z0-9]+([ \/._-]*[A-Za-z0-9]+)*$/")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -107,6 +126,7 @@ class VolumeRecoveryPointManagementInput(BaseModel):
                 ),
                 "kind": obj.get("kind"),
                 "recoveryPointLabels": obj.get("recoveryPointLabels"),
+                "recoveryPointName": obj.get("recoveryPointName"),
                 "snapshotRetentionPolicy": (
                     SnapshotRetentionPolicy.from_dict(obj["snapshotRetentionPolicy"])
                     if obj.get("snapshotRetentionPolicy") is not None
