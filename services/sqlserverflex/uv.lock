@@ -507,15 +507,15 @@ wheels = [
 
 [[package]]
 name = "flake8-bugbear"
-version = "26.12.12"
+version = "26.12.14"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
     { name = "flake8" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/be/3f/3286bd1e7c28fb040d8c9f50640f85041853a881b2142001482101528751/flake8_bugbear-26.12.12.tar.gz", hash = "sha256:753d7422f9fe591e08f1c12f47dbc92658e496ea34ae8cd12d9150e4ec00f1dc", size = 166065, upload-time = "2026-12-12T22:29:49.157Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a4/7a/1366f053580f7352c4d0d131bde51738a92935cb5bee137ffe2c19ff1a82/flake8_bugbear-26.12.14.tar.gz", hash = "sha256:a91318be72150ca4aca1ac9547549f94574083392bab2e6a6da2811957847b39", size = 169228, upload-time = "2026-12-14T21:55:25.507Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/14/4c/1c4bafa3e67ea195209cd72a4ebbad77e97a1dc5cd807fa5110d95df3363/flake8_bugbear-26.12.12-py3-none-any.whl", hash = "sha256:ecd64dd720ed16ec5daa0f213fa6445a7f6a6ea53d979f040702f930db3c7519", size = 72050, upload-time = "2026-12-12T22:29:47.607Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/ff/77993e6151fcbf0c2ee22007680fad1a18cf615b44554656206f5083d284/flake8_bugbear-26.12.14-py3-none-any.whl", hash = "sha256:af77a41527e7e4eb82cbc852d06db6dfe8342f9f05e057136c78c853369870fe", size = 73239, upload-time = "2026-12-14T21:55:24.472Z" },
 ]
 
 [[package]]
@@ -699,11 +699,11 @@ wheels = [
 
 [[package]]
 name = "platformdirs"
-version = "4.14.10"
+version = "4.15.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz", hash = "sha256:4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0", size = 88600, upload-time = "2026-12-09T02:06:06.528Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f3/8e/b120869a9fe1c7c171c924d51c0694b81d545c0eff4167d28729454956c7/platformdirs-4.15.0.tar.gz", hash = "sha256:9eec30ef2018b9ce6c5644a64c9d87b3dbc2329dd759747bc61e5683238971c4", size = 90163, upload-time = "2026-12-14T15:33:57.406Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/30/d1/e53f93d1c9aa896c5ac3519fe96f159a04b7f2c141ffe44c5791014ea0ac/platformdirs-4.14.10-py3-none-any.whl", hash = "sha256:07e98f10d92bf06a67da3ed7c0ddaf972b44d2325294e42e63bf7ac56eb98207", size = 94491, upload-time = "2026-12-09T02:06:04.913Z" },
+    { url = "https://files.pythonhosted.org/packages/f0/ac/48ca9fabb8b2c527c317c8cf5676b9e4fafac53b46608d88f7a09639003c/platformdirs-4.15.0-py3-none-any.whl", hash = "sha256:163c3011ee2daaa9d328c98cbab692058fc4e2e1a87493ce6297cb799624cfd7", size = 94926, upload-time = "2026-12-14T15:33:55.99Z" },
 ]
 
 [[package]]
