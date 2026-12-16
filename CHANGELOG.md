@@ -9,6 +9,9 @@
 - `ufw`:
   - [v0.4.0](services/ufw/CHANGELOG.md#v040)
     - **Feature:** Add optional `sync_status` field to `RuleResponse` model
+- `vpn`:
+  - [v0.9.0](services/vpn/CHANGELOG.md#v090)
+    - **Feature:** Add new optional fields `local_ts` and `remote_ts` to `Phase2Status`
 
 ## Release (2026-12-10)
 

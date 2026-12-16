@@ -1,3 +1,6 @@
+## v0.9.0
+- **Feature:** Add new optional fields `local_ts` and `remote_ts` (negotiated local/remote traffic selectors) to `Phase2Status`
+
 ## v0.8.0
 - **Chore:** Bump minimum Python version to 3.11
 - **Chore:** Support Python version 3.15
