@@ -1,3 +1,7 @@
+## v0.4.0
+
+- **Feature:** Add optional `sync_status` field to `RuleResponse` model
+
 ## v0.3.0
 
 - **Breaking Change:** `list_provider_options` now returns a single `ProviderOptionsResponse` instead of `List[ProviderOptionsResponse]`, matching the endpoint's actual (non-array) response
