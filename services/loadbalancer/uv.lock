@@ -1144,7 +1144,7 @@ dev = [
 
 [[package]]
 name = "stackit-loadbalancer"
-version = "0.13.0"
+version = "0.14.0"
 source = { editable = "." }
 default-groups = "all"
 dependencies = [

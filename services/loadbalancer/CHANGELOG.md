@@ -1,3 +1,8 @@
+## v0.14.0
+- **Feature:** Add new optional field `access_logs` to `LoadBalancerOptions` model
+- **Feature:** Add new optional field `disable_connection_reuse` to `HttpHealthChecks` model
+- **Improvement:** Add validation for `path` field in `HttpHealthChecks` model
+
 ## v0.13.0
 - **Chore:** Bump minimum Python version to 3.11
 - **Chore:** Support Python version 3.15

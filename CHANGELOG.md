@@ -3,6 +3,10 @@
 - `automation`:
   - [v0.3.0](services/automation/CHANGELOG.md#v030)
     - **Feature:** Add field `RecoveryPointName` in `VolumeRecoveryPointManagementInput` class
+- `loadbalancer`:
+  - [v0.14.0](services/loadbalancer/CHANGELOG.md#v0140)
+    - **Feature:** Add new optional fields `access_logs` to `LoadBalancerOptions` and `disable_connection_reuse` to `HttpHealthChecks`
+    - **Improvement:** Add validation for `path` field in `HttpHealthChecks` model
 - `objectstorage`
   - [v1.10.0](services/objectstorage/CHANGELOG.md#v110)
     - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policies
