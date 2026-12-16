@@ -6,6 +6,9 @@
 - `objectstorage`
   - [v1.10.0](services/objectstorage/CHANGELOG.md#v110)
     - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policies
+- `ufw`:
+  - [v0.4.0](services/ufw/CHANGELOG.md#v040)
+    - **Feature:** Add optional `sync_status` field to `RuleResponse` model
 
 ## Release (2026-12-10)
 
