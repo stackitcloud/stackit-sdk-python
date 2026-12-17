@@ -40,8 +40,8 @@ class AddMembersPayload(BaseModel):
         if not isinstance(value, str):
             value = str(value)
 
-        if not re.match(r"^[a-z](?:-?[a-z]){1,63}$", value):
-            raise ValueError(r"must validate the regular expression /^[a-z](?:-?[a-z]){1,63}$/")
+        if not re.match(r"^[a-z](?:(?:-|\.)?[a-z]){1,63}$", value):
+            raise ValueError(r"must validate the regular expression /^[a-z](?:(?:-|\.)?[a-z]){1,63}$/")
         return value
 
     model_config = ConfigDict(
