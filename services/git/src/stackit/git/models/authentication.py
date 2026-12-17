@@ -21,9 +21,18 @@ from datetime import datetime
 from typing import Any, ClassVar, Dict, List, Optional, Set
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StrictBool,
+    StrictStr,
+    field_validator,
+)
 from pydantic_core import to_jsonable_python
 from typing_extensions import Annotated, Self
+
+from stackit.git.models.group_definition import GroupDefinition
 
 
 class Authentication(BaseModel):
@@ -34,9 +43,18 @@ class Authentication(BaseModel):
     auto_discover_url: Annotated[str, Field(strict=True)] = Field(
         description="The well-known configuration url to use for this authentication definition."
     )
+    auto_team_removal: Optional[StrictBool] = Field(
+        default=None, description="Whether to automatically remove users from teams when group membership is revoked."
+    )
     client_id: StrictStr = Field(description="The IDP client id to use.")
     created_at: datetime = Field(
         description="The date and time the creation of the authentication definition was triggered."
+    )
+    group_claim_name: Optional[StrictStr] = Field(
+        default=None, description="The name of the JWT claim used to identify group memberships."
+    )
+    groups: Optional[List[GroupDefinition]] = Field(
+        default=None, description="Effective group definitions mapping IdP groups to STACKIT Git teams."
     )
     icon_url: Annotated[str, Field(strict=True)] = Field(
         description="The url of the icon to use for this authentication definition."
@@ -50,16 +68,23 @@ class Authentication(BaseModel):
     provider: StrictStr = Field(description="The Oauth2 provider to use.")
     scopes: StrictStr = Field(description="Scopes defines the OIDC scopes to request.")
     status: StrictStr = Field(description="The current status of the authentication definition.")
+    status_message: Optional[StrictStr] = Field(
+        default=None, description="Provides additional information or error details when the status is 'Error'."
+    )
     __properties: ClassVar[List[str]] = [
         "auto_discover_url",
+        "auto_team_removal",
         "client_id",
         "created_at",
+        "group_claim_name",
+        "groups",
         "icon_url",
         "id",
         "name",
         "provider",
         "scopes",
         "status",
+        "status_message",
     ]
 
     @field_validator("auto_discover_url")
@@ -99,6 +124,13 @@ class Authentication(BaseModel):
             )
         return value
 
+    @field_validator("status")
+    def status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(["Creating", "Updating", "Deleting", "Ready", "Error"]):
+            raise ValueError("must be one of enum values ('Creating', 'Updating', 'Deleting', 'Ready', 'Error')")
+        return value
+
     model_config = ConfigDict(
         validate_by_name=True,
         validate_by_alias=True,
@@ -136,6 +168,13 @@ class Authentication(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in groups (list)
+        _items = []
+        if self.groups:
+            for _item_groups in self.groups:
+                if _item_groups:
+                    _items.append(_item_groups.to_dict())
+            _dict["groups"] = _items
         return _dict
 
     @classmethod
@@ -150,14 +189,22 @@ class Authentication(BaseModel):
         _obj = cls.model_validate(
             {
                 "auto_discover_url": obj.get("auto_discover_url"),
+                "auto_team_removal": obj.get("auto_team_removal"),
                 "client_id": obj.get("client_id"),
                 "created_at": obj.get("created_at"),
+                "group_claim_name": obj.get("group_claim_name"),
+                "groups": (
+                    [GroupDefinition.from_dict(_item) for _item in obj["groups"]]
+                    if obj.get("groups") is not None
+                    else None
+                ),
                 "icon_url": obj.get("icon_url"),
                 "id": obj.get("id"),
                 "name": obj.get("name"),
                 "provider": obj.get("provider"),
                 "scopes": obj.get("scopes"),
                 "status": obj.get("status"),
+                "status_message": obj.get("status_message"),
             }
         )
         return _obj
