@@ -3,6 +3,9 @@
 - `automation`:
   - [v0.3.0](services/automation/CHANGELOG.md#v030)
     - **Feature:** Add field `RecoveryPointName` in `VolumeRecoveryPointManagementInput` class
+- `authorization`
+  - [v0.11.0](services/authorization/CHANGELOG.md#v0110)
+    - Update regex of `resource_type` attribute in model classes `AddCustomRoleResponse`, `AddMembersPayload`, `GetRoleResponse`, `ListMembersResponse`, `MembersResponse`, `RemoveMembersPayload`, `RolesResponse`, `UpdateRoleResponse`, `UserMembership`, `UserPermission`
 - `loadbalancer`:
   - [v0.14.0](services/loadbalancer/CHANGELOG.md#v0140)
     - **Feature:** Add new optional fields `access_logs` to `LoadBalancerOptions` and `disable_connection_reuse` to `HttpHealthChecks`

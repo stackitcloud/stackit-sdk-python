@@ -1,3 +1,6 @@
+## v0.11.0
+- Update regex of `resource_type` attribute in model classes `AddCustomRoleResponse`, `AddMembersPayload`, `GetRoleResponse`, `ListMembersResponse`, `MembersResponse`, `RemoveMembersPayload`, `RolesResponse`, `UpdateRoleResponse`, `UserMembership`, `UserPermission`
+
 ## v0.10.0
 - **Chore:** Bump minimum Python version to 3.11
 - **Chore:** Support Python version 3.15
