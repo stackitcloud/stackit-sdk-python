@@ -10,6 +10,10 @@
 - `objectstorage`
   - [v1.10.0](services/objectstorage/CHANGELOG.md#v110)
     - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policies
+- `scf`:
+  - [v0.8.0](services/scf/CHANGELOG.md#v080)
+    - **Breaking Change:** Remove unused model classes `OrgRoleCreateBffRequest`, `OrganizationCreateBffResponse`, `SpaceCreatedBffResponse`, `SpaceRoleCreateBffRequest` and `SpaceRoleCreateBffResponse`
+    - **Improvement:** Add HTTP 429 rate limit error responses in API operations
 - `ufw`:
   - [v0.4.0](services/ufw/CHANGELOG.md#v040)
     - **Feature:** Add optional `sync_status` field to `RuleResponse` model

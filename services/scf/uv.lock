@@ -1144,7 +1144,7 @@ dev = [
 
 [[package]]
 name = "stackit-scf"
-version = "0.7.0"
+version = "0.8.0"
 source = { editable = "." }
 default-groups = "all"
 dependencies = [
