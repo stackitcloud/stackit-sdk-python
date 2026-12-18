@@ -18,6 +18,7 @@ from stackit.ufw.models.create_rule_payload import CreateRulePayload
 from stackit.ufw.models.create_rule_response import CreateRuleResponse
 from stackit.ufw.models.delete_rule_response import DeleteRuleResponse
 from stackit.ufw.models.error_response import ErrorResponse
+from stackit.ufw.models.icmp_parameters import ICMPParameters
 from stackit.ufw.models.list_containers_response import ListContainersResponse
 from stackit.ufw.models.list_rules_response import ListRulesResponse
 from stackit.ufw.models.provider_options_product_meta import ProviderOptionsProductMeta
