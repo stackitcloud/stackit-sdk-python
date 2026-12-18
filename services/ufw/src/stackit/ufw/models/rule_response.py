@@ -30,6 +30,8 @@ from pydantic import (
 from pydantic_core import to_jsonable_python
 from typing_extensions import Self
 
+from stackit.ufw.models.icmp_parameters import ICMPParameters
+
 
 class RuleResponse(BaseModel):
     """
@@ -41,6 +43,7 @@ class RuleResponse(BaseModel):
     direction: Optional[StrictStr] = None
     error_message: Optional[StrictStr] = Field(default=None, alias="errorMessage")
     ether_type: Optional[StrictStr] = Field(default=None, alias="etherType")
+    icmp_parameters: Optional[ICMPParameters] = Field(default=None, alias="icmpParameters")
     instance_id: StrictStr = Field(alias="instanceId")
     instance_name: Optional[StrictStr] = Field(default=None, alias="instanceName")
     ip_range: Optional[StrictStr] = Field(default=None, alias="ipRange")
@@ -64,6 +67,7 @@ class RuleResponse(BaseModel):
         "direction",
         "errorMessage",
         "etherType",
+        "icmpParameters",
         "instanceId",
         "instanceName",
         "ipRange",
@@ -146,6 +150,9 @@ class RuleResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of icmp_parameters
+        if self.icmp_parameters:
+            _dict["icmpParameters"] = self.icmp_parameters.to_dict()
         return _dict
 
     @classmethod
@@ -164,6 +171,9 @@ class RuleResponse(BaseModel):
                 "direction": obj.get("direction"),
                 "errorMessage": obj.get("errorMessage"),
                 "etherType": obj.get("etherType"),
+                "icmpParameters": (
+                    ICMPParameters.from_dict(obj["icmpParameters"]) if obj.get("icmpParameters") is not None else None
+                ),
                 "instanceId": obj.get("instanceId"),
                 "instanceName": obj.get("instanceName"),
                 "ipRange": obj.get("ipRange"),
