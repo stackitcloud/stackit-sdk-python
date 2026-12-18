@@ -21,33 +21,45 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from pydantic_core import to_jsonable_python
 from typing_extensions import Self
 
+from stackit.ufw.models.icmp_parameters import ICMPParameters
+
 
 class UpdateRulePayload(BaseModel):
     """
     The request body for updating a security rule.
     """  # noqa: E501
 
+    description: Optional[StrictStr] = Field(default=None, description="A description for the rule.")
     direction: Optional[StrictStr] = Field(
         default=None, description='The direction of the traffic, typically "ingress" or "egress".'
     )
     ether_type: Optional[StrictStr] = Field(
         default=None, description="Specifies the bound of the rule.", alias="etherType"
     )
+    icmp_parameters: Optional[ICMPParameters] = Field(default=None, alias="icmpParameters")
     port_range: Optional[StrictStr] = Field(
         default=None, description="The Port range to which the rule applies.", alias="portRange"
     )
     protocol: Optional[StrictStr] = Field(
         default=None, description='The network protocol (e.g., "TCP", "UDP", "ICMP").'
     )
+    remote_security_group_id: Optional[StrictStr] = Field(
+        default=None, description="The ID of the remote security group.", alias="remoteSecurityGroupId"
+    )
     security_group_id: Optional[StrictStr] = Field(
         default=None, description="The ID of the Group.", alias="securityGroupId"
     )
-    source_ip: StrictStr = Field(description="The IP (CIDR) to which the rule applies.", alias="sourceIP")
+    source_ip: Optional[StrictStr] = Field(
+        default=None, description="The IP (CIDR) to which the rule applies.", alias="sourceIP"
+    )
     __properties: ClassVar[List[str]] = [
+        "description",
         "direction",
         "etherType",
+        "icmpParameters",
         "portRange",
         "protocol",
+        "remoteSecurityGroupId",
         "securityGroupId",
         "sourceIP",
     ]
@@ -89,6 +101,9 @@ class UpdateRulePayload(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of icmp_parameters
+        if self.icmp_parameters:
+            _dict["icmpParameters"] = self.icmp_parameters.to_dict()
         return _dict
 
     @classmethod
@@ -102,10 +117,15 @@ class UpdateRulePayload(BaseModel):
 
         _obj = cls.model_validate(
             {
+                "description": obj.get("description"),
                 "direction": obj.get("direction"),
                 "etherType": obj.get("etherType"),
+                "icmpParameters": (
+                    ICMPParameters.from_dict(obj["icmpParameters"]) if obj.get("icmpParameters") is not None else None
+                ),
                 "portRange": obj.get("portRange"),
                 "protocol": obj.get("protocol"),
+                "remoteSecurityGroupId": obj.get("remoteSecurityGroupId"),
                 "securityGroupId": obj.get("securityGroupId"),
                 "sourceIP": obj.get("sourceIP"),
             }
