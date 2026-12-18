@@ -63,7 +63,7 @@ class Key(BaseModel):
     )
     key_ring_id: UUID = Field(description="The unique id of the key ring this key is assigned to.", alias="keyRingId")
     protection: StrictStr = Field(
-        description='The underlying system that is responsible for protecting the key material. Possible values are "software" or "hsm"'
+        description='The underlying system that is responsible for protecting the key material. Possible values are "software" or "hsm". ⚠️ Note: Protection value \'hsm\' is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected.'
     )
     purpose: Purpose
     state: StrictStr = Field(description="The current state of the key.")

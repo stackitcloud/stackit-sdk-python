@@ -42,7 +42,7 @@ class CreateWrappingKeyPayload(BaseModel):
         alias="displayName",
     )
     protection: StrictStr = Field(
-        description='The underlying system that is responsible for protecting the key material. Possible values are "software" or "hsm"'
+        description='The underlying system that is responsible for protecting the key material. Possible values are "software" or "hsm". ⚠️ Note: Protection value \'hsm\' is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected.'
     )
     purpose: WrappingPurpose
     __properties: ClassVar[List[str]] = [
