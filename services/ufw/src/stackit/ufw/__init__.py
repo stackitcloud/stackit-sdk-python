@@ -32,6 +32,7 @@ __all__ = [
     "CreateRuleResponse",
     "DeleteRuleResponse",
     "ErrorResponse",
+    "ICMPParameters",
     "ListContainersResponse",
     "ListRulesResponse",
     "ProviderOptionsProductMeta",
@@ -69,6 +70,7 @@ from stackit.ufw.models.delete_rule_response import (
     DeleteRuleResponse as DeleteRuleResponse,
 )
 from stackit.ufw.models.error_response import ErrorResponse as ErrorResponse
+from stackit.ufw.models.icmp_parameters import ICMPParameters as ICMPParameters
 from stackit.ufw.models.list_containers_response import (
     ListContainersResponse as ListContainersResponse,
 )
