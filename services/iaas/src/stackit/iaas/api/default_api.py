@@ -24760,6 +24760,12 @@ class DefaultApi:
         project_id: Annotated[UUID, Field(description="The identifier (ID) of a STACKIT Project.")],
         region: Annotated[StrictStr, Field(description="The STACKIT Region of the resources.")],
         label_selector: Annotated[Optional[StrictStr], Field(description="Filter resources by labels.")] = None,
+        filter: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Filter resources by fields. A subset of expr-lang is supported. See https://expr-lang.org/docs/language-definition for usage details."
+            ),
+        ] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -24780,6 +24786,8 @@ class DefaultApi:
         :type region: str
         :param label_selector: Filter resources by labels.
         :type label_selector: str
+        :param filter: Filter resources by fields. A subset of expr-lang is supported. See https://expr-lang.org/docs/language-definition for usage details.
+        :type filter: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -24806,6 +24814,7 @@ class DefaultApi:
             project_id=project_id,
             region=region,
             label_selector=label_selector,
+            filter=filter,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -24833,6 +24842,12 @@ class DefaultApi:
         project_id: Annotated[UUID, Field(description="The identifier (ID) of a STACKIT Project.")],
         region: Annotated[StrictStr, Field(description="The STACKIT Region of the resources.")],
         label_selector: Annotated[Optional[StrictStr], Field(description="Filter resources by labels.")] = None,
+        filter: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Filter resources by fields. A subset of expr-lang is supported. See https://expr-lang.org/docs/language-definition for usage details."
+            ),
+        ] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -24853,6 +24868,8 @@ class DefaultApi:
         :type region: str
         :param label_selector: Filter resources by labels.
         :type label_selector: str
+        :param filter: Filter resources by fields. A subset of expr-lang is supported. See https://expr-lang.org/docs/language-definition for usage details.
+        :type filter: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -24879,6 +24896,7 @@ class DefaultApi:
             project_id=project_id,
             region=region,
             label_selector=label_selector,
+            filter=filter,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -24906,6 +24924,12 @@ class DefaultApi:
         project_id: Annotated[UUID, Field(description="The identifier (ID) of a STACKIT Project.")],
         region: Annotated[StrictStr, Field(description="The STACKIT Region of the resources.")],
         label_selector: Annotated[Optional[StrictStr], Field(description="Filter resources by labels.")] = None,
+        filter: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Filter resources by fields. A subset of expr-lang is supported. See https://expr-lang.org/docs/language-definition for usage details."
+            ),
+        ] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -24926,6 +24950,8 @@ class DefaultApi:
         :type region: str
         :param label_selector: Filter resources by labels.
         :type label_selector: str
+        :param filter: Filter resources by fields. A subset of expr-lang is supported. See https://expr-lang.org/docs/language-definition for usage details.
+        :type filter: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -24952,6 +24978,7 @@ class DefaultApi:
             project_id=project_id,
             region=region,
             label_selector=label_selector,
+            filter=filter,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -24974,6 +25001,7 @@ class DefaultApi:
         project_id,
         region,
         label_selector,
+        filter,
         _request_auth,
         _content_type,
         _headers,
@@ -25000,6 +25028,10 @@ class DefaultApi:
         if label_selector is not None:
 
             _query_params.append(("label_selector", label_selector))
+
+        if filter is not None:
+
+            _query_params.append(("filter", filter))
 
         # process the header parameters
         # process the form parameters
