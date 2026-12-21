@@ -100,8 +100,8 @@ class DestinationResponse(BaseModel):
     @field_validator("status")
     def status_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(["reconciling", "active", "deleting"]):
-            raise ValueError("must be one of enum values ('reconciling', 'active', 'deleting')")
+        if value not in set(["reconciling", "active", "unhealthy", "deleting"]):
+            raise ValueError("must be one of enum values ('reconciling', 'active', 'unhealthy', 'deleting')")
         return value
 
     model_config = ConfigDict(
