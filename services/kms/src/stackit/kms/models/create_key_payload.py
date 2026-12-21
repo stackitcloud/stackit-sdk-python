@@ -52,7 +52,7 @@ class CreateKeyPayload(BaseModel):
         default=False, description="States whether versions can be created or only imported.", alias="importOnly"
     )
     protection: StrictStr = Field(
-        description='The underlying system that is responsible for protecting the key material. Possible values are "software" or "hsm"'
+        description='The underlying system that is responsible for protecting the key material. Possible values are "software" or "hsm". ⚠️ Note: Protection value \'hsm\' is in private preview. Supplying this object is only permitted for enabled accounts. If your account does not have access, the request will be rejected.'
     )
     purpose: Purpose
     __properties: ClassVar[List[str]] = [
