@@ -1,3 +1,9 @@
+## v0.5.0
+
+- **Feature:** Add new model class `ICMPParameters` and optional `icmp_parameters` field to `CreateRulePayload`, `UpdateRulePayload` and `RuleResponse` models
+- **Feature:** Add optional `description` and `remote_security_group_id` fields to `UpdateRulePayload` model
+- **Improvement:** `source_ip` field of `CreateRulePayload`/`UpdateRulePayload` is no longer required
+
 ## v0.4.0
 
 - **Feature:** Add optional `sync_status` field to `RuleResponse` model

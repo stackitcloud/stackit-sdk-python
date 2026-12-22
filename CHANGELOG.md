@@ -21,6 +21,10 @@
   - [v0.9.0](services/telemetryrouter/CHANGELOG.md#v090)
     - **Feature:** `status` field of `DestinationResponse` model now also accepts the value `unhealthy`
 - `ufw`:
+  - [v0.5.0](services/ufw/CHANGELOG.md#v050)
+    - **Feature:** Add new model class `ICMPParameters` and optional `icmp_parameters` field to `CreateRulePayload`, `UpdateRulePayload` and `RuleResponse` models
+    - **Feature:** Add optional `description` and `remote_security_group_id` fields to `UpdateRulePayload` model
+    - **Improvement:** `source_ip` field of `CreateRulePayload`/`UpdateRulePayload` is no longer required
   - [v0.4.0](services/ufw/CHANGELOG.md#v040)
     - **Feature:** Add optional `sync_status` field to `RuleResponse` model
 - `vpn`:
