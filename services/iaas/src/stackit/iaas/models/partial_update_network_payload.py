@@ -34,7 +34,8 @@ class PartialUpdateNetworkPayload(BaseModel):
     """  # noqa: E501
 
     description: Optional[Annotated[str, Field(strict=True, max_length=255)]] = Field(
-        default=None, description="Description Object. Allows string up to 255 Characters."
+        default=None,
+        description="Description Object. Allows string up to 255 Characters. If 'null' or an empty string is sent, the description will be removed.",
     )
     dhcp: Optional[StrictBool] = Field(default=None, description="Enable or disable DHCP for a network.")
     ipv4: Optional[UpdateNetworkIPv4Body] = None
@@ -134,6 +135,11 @@ class PartialUpdateNetworkPayload(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of ipv6
         if self.ipv6:
             _dict["ipv6"] = self.ipv6.to_dict()
+        # set to None if description (nullable) is None
+        # and model_fields_set contains the field
+        if self.description is None and "description" in self.model_fields_set:
+            _dict["description"] = None
+
         return _dict
 
     @classmethod
