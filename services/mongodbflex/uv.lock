@@ -1144,7 +1144,7 @@ dev = [
 
 [[package]]
 name = "stackit-mongodbflex"
-version = "1.6.0"
+version = "1.7.0"
 source = { editable = "." }
 default-groups = "all"
 dependencies = [
