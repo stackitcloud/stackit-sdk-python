@@ -28,6 +28,8 @@ from pydantic import (
 from pydantic_core import to_jsonable_python
 from typing_extensions import Self
 
+from stackit.ufw.models.icmp_parameters import ICMPParameters
+
 
 class CreateRulePayload(BaseModel):
     """
@@ -41,6 +43,7 @@ class CreateRulePayload(BaseModel):
     ether_type: Optional[StrictStr] = Field(
         default=None, description="Specifies the bound of the rule.", alias="etherType"
     )
+    icmp_parameters: Optional[ICMPParameters] = Field(default=None, alias="icmpParameters")
     instance_id: StrictStr = Field(description="The ID of the product, similar to a project ID.", alias="instanceId")
     offset: Optional[StrictInt] = Field(default=None, description="Position in the list.")
     port_range: Optional[StrictStr] = Field(
@@ -56,7 +59,9 @@ class CreateRulePayload(BaseModel):
     security_group_id: Optional[StrictStr] = Field(
         default=None, description="The ID of the Group.", alias="securityGroupId"
     )
-    source_ip: StrictStr = Field(description="The IP (CIDR) to which the rule applies.", alias="sourceIP")
+    source_ip: Optional[StrictStr] = Field(
+        default=None, description="The IP (CIDR) to which the rule applies.", alias="sourceIP"
+    )
     stateful: Optional[StrictBool] = Field(
         default=None,
         description="Indicates whether the security group rule is stateful or stateless (used only for security groups, default value for them will be true).",
@@ -66,6 +71,7 @@ class CreateRulePayload(BaseModel):
         "description",
         "direction",
         "etherType",
+        "icmpParameters",
         "instanceId",
         "offset",
         "portRange",
@@ -115,6 +121,9 @@ class CreateRulePayload(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of icmp_parameters
+        if self.icmp_parameters:
+            _dict["icmpParameters"] = self.icmp_parameters.to_dict()
         return _dict
 
     @classmethod
@@ -131,6 +140,9 @@ class CreateRulePayload(BaseModel):
                 "description": obj.get("description"),
                 "direction": obj.get("direction"),
                 "etherType": obj.get("etherType"),
+                "icmpParameters": (
+                    ICMPParameters.from_dict(obj["icmpParameters"]) if obj.get("icmpParameters") is not None else None
+                ),
                 "instanceId": obj.get("instanceId"),
                 "offset": obj.get("offset"),
                 "portRange": obj.get("portRange"),
