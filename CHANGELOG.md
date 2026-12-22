@@ -17,6 +17,9 @@
   - [v0.8.0](services/scf/CHANGELOG.md#v080)
     - **Breaking Change:** Remove unused model classes `OrgRoleCreateBffRequest`, `OrganizationCreateBffResponse`, `SpaceCreatedBffResponse`, `SpaceRoleCreateBffRequest` and `SpaceRoleCreateBffResponse`
     - **Improvement:** Add HTTP 429 rate limit error responses in API operations
+- `telemetryrouter`:
+  - [v0.9.0](services/telemetryrouter/CHANGELOG.md#v090)
+    - **Feature:** `status` field of `DestinationResponse` model now also accepts the value `unhealthy`
 - `ufw`:
   - [v0.4.0](services/ufw/CHANGELOG.md#v040)
     - **Feature:** Add optional `sync_status` field to `RuleResponse` model
