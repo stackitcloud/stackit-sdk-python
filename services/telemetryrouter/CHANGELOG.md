@@ -1,3 +1,6 @@
+## v0.9.0
+- **Feature:** `status` field of `DestinationResponse` model now also accepts the value `unhealthy`
+
 ## v0.8.0
 - **Feature:** New API client methods `partial_update_telemetry_router`, `partial_update_destination` and `partial_update_access_token` with corresponding model classes `PartialUpdate*Payload`, `ConfigFilterPatch` and `DestinationConfigPatch*`
 - **Feature:** Add `destination_count` field to `TelemetryRouterResponse` model
