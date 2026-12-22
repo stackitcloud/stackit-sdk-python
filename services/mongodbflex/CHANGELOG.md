@@ -1,3 +1,7 @@
+## v1.7.0
+- **Breaking Change:** `storage` field of `UpdateInstancePayload` and `PartialUpdateInstancePayload` changed from type `Storage` to the new model class `StorageUpdate`
+- **Deprecation:** `var_class` field of `StorageUpdate` is deprecated. Since November 2026, the API rejects requests that attempt to modify the storage class.
+
 ## v1.6.0
 - **Chore:** Bump minimum Python version to 3.11
 - **Chore:** Support Python version 3.15

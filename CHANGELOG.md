@@ -10,6 +10,10 @@
   - [v0.14.0](services/loadbalancer/CHANGELOG.md#v0140)
     - **Feature:** Add new optional fields `access_logs` to `LoadBalancerOptions` and `disable_connection_reuse` to `HttpHealthChecks`
     - **Improvement:** Add validation for `path` field in `HttpHealthChecks` model
+- `mongodbflex`:
+  - [v1.7.0](services/mongodbflex/CHANGELOG.md#v170)
+    - **Breaking Change:** `storage` field of `UpdateInstancePayload` and `PartialUpdateInstancePayload` changed from type `Storage` to the new model class `StorageUpdate`
+    - **Deprecation:** `var_class` field of `StorageUpdate` is deprecated. Since November 2026, the API rejects requests that attempt to modify the storage class.
 - `objectstorage`
   - [v1.10.0](services/objectstorage/CHANGELOG.md#v110)
     - **Feature** Add new methods `CreateTrustPolicy`, `DeleteTrustPolicy`, `GetTrustPolicy` and `UpdateTrustPolicy` to manage trust policies
