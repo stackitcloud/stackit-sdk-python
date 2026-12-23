@@ -29,7 +29,9 @@ class ResetUserPasswordResponse(BaseModel):
     """  # noqa: E501
 
     name: StrictStr = Field(description="The name of the user.")
-    password: StrictStr = Field(description="The password for the user.")
+    password: StrictStr = Field(
+        description='The password for the user. Only set when the user is created or reset with the `PASSWORD` authentication type; empty (`""`) for users created with `WORKLOAD_IDENTITY`.'
+    )
     state: StrictStr = Field(description="The current state of the user.")
     __properties: ClassVar[List[str]] = ["name", "password", "state"]
 
