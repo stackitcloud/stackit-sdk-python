@@ -22,19 +22,30 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from pydantic_core import to_jsonable_python
 from typing_extensions import Annotated, Self
 
+from stackit.postgresflex.models.user_auth_type import UserAuthType
+from stackit.postgresflex.models.user_workload_identity_params import (
+    UserWorkloadIdentityParams,
+)
+
 
 class GetUserResponse(BaseModel):
     """
     GetUserResponse
     """  # noqa: E501
 
+    auth_types: Optional[List[UserAuthType]] = Field(
+        default=None,
+        description="The authentication types currently enabled for the user. Currently always contains exactly one value.",
+        alias="authTypes",
+    )
     id: StrictInt = Field(description="The ID of the user.")
     name: StrictStr = Field(description="The name of the user.")
     roles: List[Annotated[str, Field(min_length=1, strict=True, max_length=63)]] = Field(
         description="A list of user roles."
     )
     state: StrictStr = Field(description="The current state of the user.")
-    __properties: ClassVar[List[str]] = ["id", "name", "roles", "state"]
+    workload_identity_params: Optional[UserWorkloadIdentityParams] = Field(default=None, alias="workloadIdentityParams")
+    __properties: ClassVar[List[str]] = ["authTypes", "id", "name", "roles", "state", "workloadIdentityParams"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,6 +84,14 @@ class GetUserResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of workload_identity_params
+        if self.workload_identity_params:
+            _dict["workloadIdentityParams"] = self.workload_identity_params.to_dict()
+        # set to None if workload_identity_params (nullable) is None
+        # and model_fields_set contains the field
+        if self.workload_identity_params is None and "workload_identity_params" in self.model_fields_set:
+            _dict["workloadIdentityParams"] = None
+
         return _dict
 
     @classmethod
@@ -85,6 +104,17 @@ class GetUserResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate(
-            {"id": obj.get("id"), "name": obj.get("name"), "roles": obj.get("roles"), "state": obj.get("state")}
+            {
+                "authTypes": obj.get("authTypes"),
+                "id": obj.get("id"),
+                "name": obj.get("name"),
+                "roles": obj.get("roles"),
+                "state": obj.get("state"),
+                "workloadIdentityParams": (
+                    UserWorkloadIdentityParams.from_dict(obj["workloadIdentityParams"])
+                    if obj.get("workloadIdentityParams") is not None
+                    else None
+                ),
+            }
         )
         return _obj

@@ -1095,6 +1095,7 @@ class DefaultApi:
             "403": "Error",
             "404": "Error",
             "409": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -1178,6 +1179,7 @@ class DefaultApi:
             "403": "Error",
             "404": "Error",
             "409": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -1261,6 +1263,7 @@ class DefaultApi:
             "403": "Error",
             "404": "Error",
             "409": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -1404,6 +1407,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "409": "Error",
             "423": "Error",
             "500": "Error",
             "503": "Error",
@@ -1483,6 +1487,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "409": "Error",
             "423": "Error",
             "500": "Error",
             "503": "Error",
@@ -1562,6 +1567,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "409": "Error",
             "423": "Error",
             "500": "Error",
             "503": "Error",
@@ -1924,7 +1930,7 @@ class DefaultApi:
     ) -> None:
         """Delete User
 
-        Delete an user from a specific instance.
+        Delete a user from a specific instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -2004,7 +2010,7 @@ class DefaultApi:
     ) -> ApiResponse[None]:
         """Delete User
 
-        Delete an user from a specific instance.
+        Delete a user from a specific instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -2084,7 +2090,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Delete User
 
-        Delete an user from a specific instance.
+        Delete a user from a specific instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -3367,7 +3373,7 @@ class DefaultApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ListBackupsResponse:
-        """List backups
+        """List Backups
 
         List all backups which are available for a specific instance.
 
@@ -3458,7 +3464,7 @@ class DefaultApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ListBackupsResponse]:
-        """List backups
+        """List Backups
 
         List all backups which are available for a specific instance.
 
@@ -3549,7 +3555,7 @@ class DefaultApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """List backups
+        """List Backups
 
         List all backups which are available for a specific instance.
 
@@ -6467,7 +6473,7 @@ class DefaultApi:
         partial_update_user_payload: Annotated[
             Optional[PartialUpdateUserPayload],
             Field(
-                description="The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user."
+                description="The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user. 'authTypes' replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array is always rejected -- 'authTypes' must resolve to at least one value. 'WORKLOAD_IDENTITY' in 'authTypes' and a non-empty SA mapping in 'workloadIdentityParams' must always stay in lockstep: whichever of the two fields this request omits falls back to the user's current state, e.g. sending a new 'workloadIdentityParams' while omitting 'authTypes' is accepted only if 'WORKLOAD_IDENTITY' is already active (this is how the bound Service Account is swapped), and dropping 'WORKLOAD_IDENTITY' from 'authTypes' while omitting 'workloadIdentityParams' is accepted only if no SA mapping currently exists to leave orphaned. Sending both fields explicitly in the same request always overrides this fallback: 'workloadIdentityParams: null' is rejected if 'authTypes' still contains, or -- when omitted -- currently contains, 'WORKLOAD_IDENTITY'. Currently only one authentication type can be active at a time -- 'PASSWORD' and 'WORKLOAD_IDENTITY' together in the same array are rejected. Also, when updating a user with 'WORKLOAD_IDENTITY' as authType to 'PASSWORD' - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string."
             ),
         ] = None,
         _request_timeout: Union[
@@ -6482,7 +6488,7 @@ class DefaultApi:
     ) -> None:
         """Update User Partially
 
-        Update an user partially for an instance.
+        Update a user partially for an instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -6492,7 +6498,7 @@ class DefaultApi:
         :type instance_id: str
         :param user_id: The ID of the user. (required)
         :type user_id: int
-        :param partial_update_user_payload: The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user.
+        :param partial_update_user_payload: The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user. 'authTypes' replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array is always rejected -- 'authTypes' must resolve to at least one value. 'WORKLOAD_IDENTITY' in 'authTypes' and a non-empty SA mapping in 'workloadIdentityParams' must always stay in lockstep: whichever of the two fields this request omits falls back to the user's current state, e.g. sending a new 'workloadIdentityParams' while omitting 'authTypes' is accepted only if 'WORKLOAD_IDENTITY' is already active (this is how the bound Service Account is swapped), and dropping 'WORKLOAD_IDENTITY' from 'authTypes' while omitting 'workloadIdentityParams' is accepted only if no SA mapping currently exists to leave orphaned. Sending both fields explicitly in the same request always overrides this fallback: 'workloadIdentityParams: null' is rejected if 'authTypes' still contains, or -- when omitted -- currently contains, 'WORKLOAD_IDENTITY'. Currently only one authentication type can be active at a time -- 'PASSWORD' and 'WORKLOAD_IDENTITY' together in the same array are rejected. Also, when updating a user with 'WORKLOAD_IDENTITY' as authType to 'PASSWORD' - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string.
         :type partial_update_user_payload: PartialUpdateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -6534,6 +6540,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -6556,7 +6563,7 @@ class DefaultApi:
         partial_update_user_payload: Annotated[
             Optional[PartialUpdateUserPayload],
             Field(
-                description="The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user."
+                description="The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user. 'authTypes' replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array is always rejected -- 'authTypes' must resolve to at least one value. 'WORKLOAD_IDENTITY' in 'authTypes' and a non-empty SA mapping in 'workloadIdentityParams' must always stay in lockstep: whichever of the two fields this request omits falls back to the user's current state, e.g. sending a new 'workloadIdentityParams' while omitting 'authTypes' is accepted only if 'WORKLOAD_IDENTITY' is already active (this is how the bound Service Account is swapped), and dropping 'WORKLOAD_IDENTITY' from 'authTypes' while omitting 'workloadIdentityParams' is accepted only if no SA mapping currently exists to leave orphaned. Sending both fields explicitly in the same request always overrides this fallback: 'workloadIdentityParams: null' is rejected if 'authTypes' still contains, or -- when omitted -- currently contains, 'WORKLOAD_IDENTITY'. Currently only one authentication type can be active at a time -- 'PASSWORD' and 'WORKLOAD_IDENTITY' together in the same array are rejected. Also, when updating a user with 'WORKLOAD_IDENTITY' as authType to 'PASSWORD' - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string."
             ),
         ] = None,
         _request_timeout: Union[
@@ -6571,7 +6578,7 @@ class DefaultApi:
     ) -> ApiResponse[None]:
         """Update User Partially
 
-        Update an user partially for an instance.
+        Update a user partially for an instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -6581,7 +6588,7 @@ class DefaultApi:
         :type instance_id: str
         :param user_id: The ID of the user. (required)
         :type user_id: int
-        :param partial_update_user_payload: The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user.
+        :param partial_update_user_payload: The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user. 'authTypes' replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array is always rejected -- 'authTypes' must resolve to at least one value. 'WORKLOAD_IDENTITY' in 'authTypes' and a non-empty SA mapping in 'workloadIdentityParams' must always stay in lockstep: whichever of the two fields this request omits falls back to the user's current state, e.g. sending a new 'workloadIdentityParams' while omitting 'authTypes' is accepted only if 'WORKLOAD_IDENTITY' is already active (this is how the bound Service Account is swapped), and dropping 'WORKLOAD_IDENTITY' from 'authTypes' while omitting 'workloadIdentityParams' is accepted only if no SA mapping currently exists to leave orphaned. Sending both fields explicitly in the same request always overrides this fallback: 'workloadIdentityParams: null' is rejected if 'authTypes' still contains, or -- when omitted -- currently contains, 'WORKLOAD_IDENTITY'. Currently only one authentication type can be active at a time -- 'PASSWORD' and 'WORKLOAD_IDENTITY' together in the same array are rejected. Also, when updating a user with 'WORKLOAD_IDENTITY' as authType to 'PASSWORD' - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string.
         :type partial_update_user_payload: PartialUpdateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -6623,6 +6630,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -6645,7 +6653,7 @@ class DefaultApi:
         partial_update_user_payload: Annotated[
             Optional[PartialUpdateUserPayload],
             Field(
-                description="The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user."
+                description="The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user. 'authTypes' replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array is always rejected -- 'authTypes' must resolve to at least one value. 'WORKLOAD_IDENTITY' in 'authTypes' and a non-empty SA mapping in 'workloadIdentityParams' must always stay in lockstep: whichever of the two fields this request omits falls back to the user's current state, e.g. sending a new 'workloadIdentityParams' while omitting 'authTypes' is accepted only if 'WORKLOAD_IDENTITY' is already active (this is how the bound Service Account is swapped), and dropping 'WORKLOAD_IDENTITY' from 'authTypes' while omitting 'workloadIdentityParams' is accepted only if no SA mapping currently exists to leave orphaned. Sending both fields explicitly in the same request always overrides this fallback: 'workloadIdentityParams: null' is rejected if 'authTypes' still contains, or -- when omitted -- currently contains, 'WORKLOAD_IDENTITY'. Currently only one authentication type can be active at a time -- 'PASSWORD' and 'WORKLOAD_IDENTITY' together in the same array are rejected. Also, when updating a user with 'WORKLOAD_IDENTITY' as authType to 'PASSWORD' - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string."
             ),
         ] = None,
         _request_timeout: Union[
@@ -6660,7 +6668,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Update User Partially
 
-        Update an user partially for an instance.
+        Update a user partially for an instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -6670,7 +6678,7 @@ class DefaultApi:
         :type instance_id: str
         :param user_id: The ID of the user. (required)
         :type user_id: int
-        :param partial_update_user_payload: The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user.
+        :param partial_update_user_payload: The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user. 'authTypes' replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array is always rejected -- 'authTypes' must resolve to at least one value. 'WORKLOAD_IDENTITY' in 'authTypes' and a non-empty SA mapping in 'workloadIdentityParams' must always stay in lockstep: whichever of the two fields this request omits falls back to the user's current state, e.g. sending a new 'workloadIdentityParams' while omitting 'authTypes' is accepted only if 'WORKLOAD_IDENTITY' is already active (this is how the bound Service Account is swapped), and dropping 'WORKLOAD_IDENTITY' from 'authTypes' while omitting 'workloadIdentityParams' is accepted only if no SA mapping currently exists to leave orphaned. Sending both fields explicitly in the same request always overrides this fallback: 'workloadIdentityParams: null' is rejected if 'authTypes' still contains, or -- when omitted -- currently contains, 'WORKLOAD_IDENTITY'. Currently only one authentication type can be active at a time -- 'PASSWORD' and 'WORKLOAD_IDENTITY' together in the same array are rejected. Also, when updating a user with 'WORKLOAD_IDENTITY' as authType to 'PASSWORD' - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string.
         :type partial_update_user_payload: PartialUpdateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -6712,6 +6720,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -6809,7 +6818,7 @@ class DefaultApi:
     ) -> ResetUserPasswordResponse:
         """Reset User
 
-        Reset an user from an specific instance.
+        Reset a user from a specific instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -6858,6 +6867,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -6889,7 +6899,7 @@ class DefaultApi:
     ) -> ApiResponse[ResetUserPasswordResponse]:
         """Reset User
 
-        Reset an user from an specific instance.
+        Reset a user from a specific instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -6938,6 +6948,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -6969,7 +6980,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Reset User
 
-        Reset an user from an specific instance.
+        Reset a user from a specific instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -7018,6 +7029,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -7732,7 +7744,7 @@ class DefaultApi:
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         update_instance_protection_payload: Annotated[
             UpdateInstanceProtectionPayload,
-            Field(description="The request body with flag isDeletable. Parameter is required."),
+            Field(description="The request body containing the isDeletable flag. This parameter is required."),
         ],
         _request_timeout: Union[
             None,
@@ -7754,7 +7766,7 @@ class DefaultApi:
         :type region: str
         :param instance_id: The ID of the instance. (required)
         :type instance_id: str
-        :param update_instance_protection_payload: The request body with flag isDeletable. Parameter is required. (required)
+        :param update_instance_protection_payload: The request body containing the isDeletable flag. This parameter is required. (required)
         :type update_instance_protection_payload: UpdateInstanceProtectionPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -7815,7 +7827,7 @@ class DefaultApi:
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         update_instance_protection_payload: Annotated[
             UpdateInstanceProtectionPayload,
-            Field(description="The request body with flag isDeletable. Parameter is required."),
+            Field(description="The request body containing the isDeletable flag. This parameter is required."),
         ],
         _request_timeout: Union[
             None,
@@ -7837,7 +7849,7 @@ class DefaultApi:
         :type region: str
         :param instance_id: The ID of the instance. (required)
         :type instance_id: str
-        :param update_instance_protection_payload: The request body with flag isDeletable. Parameter is required. (required)
+        :param update_instance_protection_payload: The request body containing the isDeletable flag. This parameter is required. (required)
         :type update_instance_protection_payload: UpdateInstanceProtectionPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -7898,7 +7910,7 @@ class DefaultApi:
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         update_instance_protection_payload: Annotated[
             UpdateInstanceProtectionPayload,
-            Field(description="The request body with flag isDeletable. Parameter is required."),
+            Field(description="The request body containing the isDeletable flag. This parameter is required."),
         ],
         _request_timeout: Union[
             None,
@@ -7920,7 +7932,7 @@ class DefaultApi:
         :type region: str
         :param instance_id: The ID of the instance. (required)
         :type instance_id: str
-        :param update_instance_protection_payload: The request body with flag isDeletable. Parameter is required. (required)
+        :param update_instance_protection_payload: The request body containing the isDeletable flag. This parameter is required. (required)
         :type update_instance_protection_payload: UpdateInstanceProtectionPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -8044,7 +8056,10 @@ class DefaultApi:
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         user_id: Annotated[StrictInt, Field(description="The ID of the user.")],
         update_user_payload: Annotated[
-            UpdateUserPayload, Field(description="The Request body containing the updated infos for the user.")
+            UpdateUserPayload,
+            Field(
+                description=" The Request body containing the updated infos for the user.   When updating a user with 'WORKLOAD_IDENTITY' as authType to 'PASSWORD' - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string."
+            ),
         ],
         _request_timeout: Union[
             None,
@@ -8068,7 +8083,7 @@ class DefaultApi:
         :type instance_id: str
         :param user_id: The ID of the user. (required)
         :type user_id: int
-        :param update_user_payload: The Request body containing the updated infos for the user. (required)
+        :param update_user_payload:  The Request body containing the updated infos for the user.   When updating a user with 'WORKLOAD_IDENTITY' as authType to 'PASSWORD' - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string. (required)
         :type update_user_payload: UpdateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -8110,6 +8125,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -8130,7 +8146,10 @@ class DefaultApi:
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         user_id: Annotated[StrictInt, Field(description="The ID of the user.")],
         update_user_payload: Annotated[
-            UpdateUserPayload, Field(description="The Request body containing the updated infos for the user.")
+            UpdateUserPayload,
+            Field(
+                description=" The Request body containing the updated infos for the user.   When updating a user with 'WORKLOAD_IDENTITY' as authType to 'PASSWORD' - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string."
+            ),
         ],
         _request_timeout: Union[
             None,
@@ -8154,7 +8173,7 @@ class DefaultApi:
         :type instance_id: str
         :param user_id: The ID of the user. (required)
         :type user_id: int
-        :param update_user_payload: The Request body containing the updated infos for the user. (required)
+        :param update_user_payload:  The Request body containing the updated infos for the user.   When updating a user with 'WORKLOAD_IDENTITY' as authType to 'PASSWORD' - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string. (required)
         :type update_user_payload: UpdateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -8196,6 +8215,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -8216,7 +8236,10 @@ class DefaultApi:
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         user_id: Annotated[StrictInt, Field(description="The ID of the user.")],
         update_user_payload: Annotated[
-            UpdateUserPayload, Field(description="The Request body containing the updated infos for the user.")
+            UpdateUserPayload,
+            Field(
+                description=" The Request body containing the updated infos for the user.   When updating a user with 'WORKLOAD_IDENTITY' as authType to 'PASSWORD' - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string."
+            ),
         ],
         _request_timeout: Union[
             None,
@@ -8240,7 +8263,7 @@ class DefaultApi:
         :type instance_id: str
         :param user_id: The ID of the user. (required)
         :type user_id: int
-        :param update_user_payload: The Request body containing the updated infos for the user. (required)
+        :param update_user_payload:  The Request body containing the updated infos for the user.   When updating a user with 'WORKLOAD_IDENTITY' as authType to 'PASSWORD' - api will return a 202 (no password string). A reset user request is required (after a successful user update) to get a user password string. (required)
         :type update_user_payload: UpdateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -8282,6 +8305,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",

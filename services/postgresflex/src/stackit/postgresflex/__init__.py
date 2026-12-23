@@ -85,7 +85,9 @@ __all__ = [
     "UpdateInstanceProtectionPayload",
     "UpdateInstanceProtectionResponse",
     "UpdateUserPayload",
+    "UserAuthType",
     "UserSort",
+    "UserWorkloadIdentityParams",
     "ValidationError",
     "ValidationErrorValidationInner",
     "Version",
@@ -245,7 +247,11 @@ from stackit.postgresflex.models.update_instance_protection_response import (
 from stackit.postgresflex.models.update_user_payload import (
     UpdateUserPayload as UpdateUserPayload,
 )
+from stackit.postgresflex.models.user_auth_type import UserAuthType as UserAuthType
 from stackit.postgresflex.models.user_sort import UserSort as UserSort
+from stackit.postgresflex.models.user_workload_identity_params import (
+    UserWorkloadIdentityParams as UserWorkloadIdentityParams,
+)
 from stackit.postgresflex.models.validation_error import (
     ValidationError as ValidationError,
 )
