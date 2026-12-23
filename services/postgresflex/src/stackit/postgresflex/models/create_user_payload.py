@@ -22,18 +22,33 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from pydantic_core import to_jsonable_python
 from typing_extensions import Annotated, Self
 
+from stackit.postgresflex.models.user_auth_type import UserAuthType
+from stackit.postgresflex.models.user_workload_identity_params import (
+    UserWorkloadIdentityParams,
+)
+
 
 class CreateUserPayload(BaseModel):
     """
     CreateUserPayload
     """  # noqa: E501
 
+    auth_types: Optional[List[UserAuthType]] = Field(
+        default=None,
+        description="The authentication types to enable for the new user. Defaults to password-only ('PASSWORD') if omitted. Currently only one authentication type can be active at a time -- 'PASSWORD' and 'WORKLOAD_IDENTITY' together in the same array are rejected.",
+        alias="authTypes",
+    )
     name: StrictStr = Field(description="The name of the user.")
     roles: Optional[List[Annotated[str, Field(min_length=1, strict=True, max_length=63)]]] = Field(
         default=None,
         description="A list containing the user roles for the instance. Please refer to the List Roles endpoint for a list of all available Roles.",
     )
-    __properties: ClassVar[List[str]] = ["name", "roles"]
+    workload_identity_params: Optional[UserWorkloadIdentityParams] = Field(
+        default=None,
+        description="Parameters for the 'WORKLOAD_IDENTITY' authentication type. Required if 'authTypes' contains 'WORKLOAD_IDENTITY'.",
+        alias="workloadIdentityParams",
+    )
+    __properties: ClassVar[List[str]] = ["authTypes", "name", "roles", "workloadIdentityParams"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,6 +87,14 @@ class CreateUserPayload(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of workload_identity_params
+        if self.workload_identity_params:
+            _dict["workloadIdentityParams"] = self.workload_identity_params.to_dict()
+        # set to None if workload_identity_params (nullable) is None
+        # and model_fields_set contains the field
+        if self.workload_identity_params is None and "workload_identity_params" in self.model_fields_set:
+            _dict["workloadIdentityParams"] = None
+
         return _dict
 
     @classmethod
@@ -83,5 +106,16 @@ class CreateUserPayload(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate({"name": obj.get("name"), "roles": obj.get("roles")})
+        _obj = cls.model_validate(
+            {
+                "authTypes": obj.get("authTypes"),
+                "name": obj.get("name"),
+                "roles": obj.get("roles"),
+                "workloadIdentityParams": (
+                    UserWorkloadIdentityParams.from_dict(obj["workloadIdentityParams"])
+                    if obj.get("workloadIdentityParams") is not None
+                    else None
+                ),
+            }
+        )
         return _obj
