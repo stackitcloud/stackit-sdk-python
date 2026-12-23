@@ -91,7 +91,11 @@ from stackit.postgresflex.models.update_instance_protection_response import (
     UpdateInstanceProtectionResponse,
 )
 from stackit.postgresflex.models.update_user_payload import UpdateUserPayload
+from stackit.postgresflex.models.user_auth_type import UserAuthType
 from stackit.postgresflex.models.user_sort import UserSort
+from stackit.postgresflex.models.user_workload_identity_params import (
+    UserWorkloadIdentityParams,
+)
 from stackit.postgresflex.models.validation_error import ValidationError
 from stackit.postgresflex.models.validation_error_validation_inner import (
     ValidationErrorValidationInner,

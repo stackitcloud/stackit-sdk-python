@@ -1031,7 +1031,10 @@ class DefaultApi:
         region: Annotated[StrictStr, Field(description="The region which should be addressed")],
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         create_user_payload: Annotated[
-            CreateUserPayload, Field(description="The request body containing the user details.")
+            CreateUserPayload,
+            Field(
+                description='The request body containing the user details.  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - Defaults to password-only (`PASSWORD`) if `authTypes` is omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - When `authTypes` contains `WORKLOAD_IDENTITY`, `workloadIdentityParams` with at least one service account is required, and the response `password` field will be empty (`""`).  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured. '
+            ),
         ],
         _request_timeout: Union[
             None,
@@ -1053,7 +1056,7 @@ class DefaultApi:
         :type region: str
         :param instance_id: The ID of the instance. (required)
         :type instance_id: str
-        :param create_user_payload: The request body containing the user details. (required)
+        :param create_user_payload: The request body containing the user details.  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - Defaults to password-only (`PASSWORD`) if `authTypes` is omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - When `authTypes` contains `WORKLOAD_IDENTITY`, `workloadIdentityParams` with at least one service account is required, and the response `password` field will be empty (`\"\"`).  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured.  (required)
         :type create_user_payload: CreateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1095,6 +1098,7 @@ class DefaultApi:
             "403": "Error",
             "404": "Error",
             "409": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -1114,7 +1118,10 @@ class DefaultApi:
         region: Annotated[StrictStr, Field(description="The region which should be addressed")],
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         create_user_payload: Annotated[
-            CreateUserPayload, Field(description="The request body containing the user details.")
+            CreateUserPayload,
+            Field(
+                description='The request body containing the user details.  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - Defaults to password-only (`PASSWORD`) if `authTypes` is omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - When `authTypes` contains `WORKLOAD_IDENTITY`, `workloadIdentityParams` with at least one service account is required, and the response `password` field will be empty (`""`).  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured. '
+            ),
         ],
         _request_timeout: Union[
             None,
@@ -1136,7 +1143,7 @@ class DefaultApi:
         :type region: str
         :param instance_id: The ID of the instance. (required)
         :type instance_id: str
-        :param create_user_payload: The request body containing the user details. (required)
+        :param create_user_payload: The request body containing the user details.  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - Defaults to password-only (`PASSWORD`) if `authTypes` is omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - When `authTypes` contains `WORKLOAD_IDENTITY`, `workloadIdentityParams` with at least one service account is required, and the response `password` field will be empty (`\"\"`).  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured.  (required)
         :type create_user_payload: CreateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1178,6 +1185,7 @@ class DefaultApi:
             "403": "Error",
             "404": "Error",
             "409": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -1197,7 +1205,10 @@ class DefaultApi:
         region: Annotated[StrictStr, Field(description="The region which should be addressed")],
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         create_user_payload: Annotated[
-            CreateUserPayload, Field(description="The request body containing the user details.")
+            CreateUserPayload,
+            Field(
+                description='The request body containing the user details.  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - Defaults to password-only (`PASSWORD`) if `authTypes` is omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - When `authTypes` contains `WORKLOAD_IDENTITY`, `workloadIdentityParams` with at least one service account is required, and the response `password` field will be empty (`""`).  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured. '
+            ),
         ],
         _request_timeout: Union[
             None,
@@ -1219,7 +1230,7 @@ class DefaultApi:
         :type region: str
         :param instance_id: The ID of the instance. (required)
         :type instance_id: str
-        :param create_user_payload: The request body containing the user details. (required)
+        :param create_user_payload: The request body containing the user details.  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - Defaults to password-only (`PASSWORD`) if `authTypes` is omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - When `authTypes` contains `WORKLOAD_IDENTITY`, `workloadIdentityParams` with at least one service account is required, and the response `password` field will be empty (`\"\"`).  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured.  (required)
         :type create_user_payload: CreateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1261,6 +1272,7 @@ class DefaultApi:
             "403": "Error",
             "404": "Error",
             "409": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -1404,6 +1416,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "409": "Error",
             "423": "Error",
             "500": "Error",
             "503": "Error",
@@ -1483,6 +1496,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "409": "Error",
             "423": "Error",
             "500": "Error",
             "503": "Error",
@@ -1562,6 +1576,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "409": "Error",
             "423": "Error",
             "500": "Error",
             "503": "Error",
@@ -1924,7 +1939,7 @@ class DefaultApi:
     ) -> None:
         """Delete User
 
-        Delete an user from a specific instance.
+        Delete a user from a specific instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -2004,7 +2019,7 @@ class DefaultApi:
     ) -> ApiResponse[None]:
         """Delete User
 
-        Delete an user from a specific instance.
+        Delete a user from a specific instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -2084,7 +2099,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Delete User
 
-        Delete an user from a specific instance.
+        Delete a user from a specific instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -3367,7 +3382,7 @@ class DefaultApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ListBackupsResponse:
-        """List backups
+        """List Backups
 
         List all backups which are available for a specific instance.
 
@@ -3458,7 +3473,7 @@ class DefaultApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ListBackupsResponse]:
-        """List backups
+        """List Backups
 
         List all backups which are available for a specific instance.
 
@@ -3549,7 +3564,7 @@ class DefaultApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """List backups
+        """List Backups
 
         List all backups which are available for a specific instance.
 
@@ -6467,7 +6482,7 @@ class DefaultApi:
         partial_update_user_payload: Annotated[
             Optional[PartialUpdateUserPayload],
             Field(
-                description="The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user."
+                description='The request body containing the fields to update for the user. At least one field must be provided (an empty `{}` body is rejected with `400 Bad Request`).  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - **`authTypes` replacement:** Replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array (`[]`) is always rejected — `authTypes` must resolve to at least one value. - **Single active type:** Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - **Lockstep requirement:** `WORKLOAD_IDENTITY` in `authTypes` and a non-empty service account mapping in `workloadIdentityParams` must always stay in lockstep. Whichever of the two fields this request omits falls back to the user\'s current state:   - Sending a new `workloadIdentityParams` while omitting `authTypes` is accepted only if `WORKLOAD_IDENTITY` is already active (this is how the bound service account is swapped).   - Dropping `WORKLOAD_IDENTITY` from `authTypes` while omitting `workloadIdentityParams` is rejected if a service account mapping currently exists — you must explicitly clear it with `"workloadIdentityParams": null`.   - Sending both fields explicitly in the same request always overrides the fallback (`"workloadIdentityParams": null` is rejected if `authTypes` still contains, or when omitted currently contains, `WORKLOAD_IDENTITY`). - **Switching from `WORKLOAD_IDENTITY` to `PASSWORD`:** The API returns `202 Accepted` without a password string. You must call the **Reset User** (`POST .../users/{userId}/reset`) endpoint after the update completes to generate and retrieve a new password.  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured. '
             ),
         ] = None,
         _request_timeout: Union[
@@ -6482,7 +6497,7 @@ class DefaultApi:
     ) -> None:
         """Update User Partially
 
-        Update an user partially for an instance.
+        Update a user partially for an instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -6492,7 +6507,7 @@ class DefaultApi:
         :type instance_id: str
         :param user_id: The ID of the user. (required)
         :type user_id: int
-        :param partial_update_user_payload: The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user.
+        :param partial_update_user_payload: The request body containing the fields to update for the user. At least one field must be provided (an empty `{}` body is rejected with `400 Bad Request`).  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - **`authTypes` replacement:** Replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array (`[]`) is always rejected — `authTypes` must resolve to at least one value. - **Single active type:** Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - **Lockstep requirement:** `WORKLOAD_IDENTITY` in `authTypes` and a non-empty service account mapping in `workloadIdentityParams` must always stay in lockstep. Whichever of the two fields this request omits falls back to the user's current state:   - Sending a new `workloadIdentityParams` while omitting `authTypes` is accepted only if `WORKLOAD_IDENTITY` is already active (this is how the bound service account is swapped).   - Dropping `WORKLOAD_IDENTITY` from `authTypes` while omitting `workloadIdentityParams` is rejected if a service account mapping currently exists — you must explicitly clear it with `\"workloadIdentityParams\": null`.   - Sending both fields explicitly in the same request always overrides the fallback (`\"workloadIdentityParams\": null` is rejected if `authTypes` still contains, or when omitted currently contains, `WORKLOAD_IDENTITY`). - **Switching from `WORKLOAD_IDENTITY` to `PASSWORD`:** The API returns `202 Accepted` without a password string. You must call the **Reset User** (`POST .../users/{userId}/reset`) endpoint after the update completes to generate and retrieve a new password.  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured.
         :type partial_update_user_payload: PartialUpdateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -6534,6 +6549,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -6556,7 +6572,7 @@ class DefaultApi:
         partial_update_user_payload: Annotated[
             Optional[PartialUpdateUserPayload],
             Field(
-                description="The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user."
+                description='The request body containing the fields to update for the user. At least one field must be provided (an empty `{}` body is rejected with `400 Bad Request`).  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - **`authTypes` replacement:** Replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array (`[]`) is always rejected — `authTypes` must resolve to at least one value. - **Single active type:** Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - **Lockstep requirement:** `WORKLOAD_IDENTITY` in `authTypes` and a non-empty service account mapping in `workloadIdentityParams` must always stay in lockstep. Whichever of the two fields this request omits falls back to the user\'s current state:   - Sending a new `workloadIdentityParams` while omitting `authTypes` is accepted only if `WORKLOAD_IDENTITY` is already active (this is how the bound service account is swapped).   - Dropping `WORKLOAD_IDENTITY` from `authTypes` while omitting `workloadIdentityParams` is rejected if a service account mapping currently exists — you must explicitly clear it with `"workloadIdentityParams": null`.   - Sending both fields explicitly in the same request always overrides the fallback (`"workloadIdentityParams": null` is rejected if `authTypes` still contains, or when omitted currently contains, `WORKLOAD_IDENTITY`). - **Switching from `WORKLOAD_IDENTITY` to `PASSWORD`:** The API returns `202 Accepted` without a password string. You must call the **Reset User** (`POST .../users/{userId}/reset`) endpoint after the update completes to generate and retrieve a new password.  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured. '
             ),
         ] = None,
         _request_timeout: Union[
@@ -6571,7 +6587,7 @@ class DefaultApi:
     ) -> ApiResponse[None]:
         """Update User Partially
 
-        Update an user partially for an instance.
+        Update a user partially for an instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -6581,7 +6597,7 @@ class DefaultApi:
         :type instance_id: str
         :param user_id: The ID of the user. (required)
         :type user_id: int
-        :param partial_update_user_payload: The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user.
+        :param partial_update_user_payload: The request body containing the fields to update for the user. At least one field must be provided (an empty `{}` body is rejected with `400 Bad Request`).  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - **`authTypes` replacement:** Replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array (`[]`) is always rejected — `authTypes` must resolve to at least one value. - **Single active type:** Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - **Lockstep requirement:** `WORKLOAD_IDENTITY` in `authTypes` and a non-empty service account mapping in `workloadIdentityParams` must always stay in lockstep. Whichever of the two fields this request omits falls back to the user's current state:   - Sending a new `workloadIdentityParams` while omitting `authTypes` is accepted only if `WORKLOAD_IDENTITY` is already active (this is how the bound service account is swapped).   - Dropping `WORKLOAD_IDENTITY` from `authTypes` while omitting `workloadIdentityParams` is rejected if a service account mapping currently exists — you must explicitly clear it with `\"workloadIdentityParams\": null`.   - Sending both fields explicitly in the same request always overrides the fallback (`\"workloadIdentityParams\": null` is rejected if `authTypes` still contains, or when omitted currently contains, `WORKLOAD_IDENTITY`). - **Switching from `WORKLOAD_IDENTITY` to `PASSWORD`:** The API returns `202 Accepted` without a password string. You must call the **Reset User** (`POST .../users/{userId}/reset`) endpoint after the update completes to generate and retrieve a new password.  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured.
         :type partial_update_user_payload: PartialUpdateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -6623,6 +6639,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -6645,7 +6662,7 @@ class DefaultApi:
         partial_update_user_payload: Annotated[
             Optional[PartialUpdateUserPayload],
             Field(
-                description="The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user."
+                description='The request body containing the fields to update for the user. At least one field must be provided (an empty `{}` body is rejected with `400 Bad Request`).  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - **`authTypes` replacement:** Replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array (`[]`) is always rejected — `authTypes` must resolve to at least one value. - **Single active type:** Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - **Lockstep requirement:** `WORKLOAD_IDENTITY` in `authTypes` and a non-empty service account mapping in `workloadIdentityParams` must always stay in lockstep. Whichever of the two fields this request omits falls back to the user\'s current state:   - Sending a new `workloadIdentityParams` while omitting `authTypes` is accepted only if `WORKLOAD_IDENTITY` is already active (this is how the bound service account is swapped).   - Dropping `WORKLOAD_IDENTITY` from `authTypes` while omitting `workloadIdentityParams` is rejected if a service account mapping currently exists — you must explicitly clear it with `"workloadIdentityParams": null`.   - Sending both fields explicitly in the same request always overrides the fallback (`"workloadIdentityParams": null` is rejected if `authTypes` still contains, or when omitted currently contains, `WORKLOAD_IDENTITY`). - **Switching from `WORKLOAD_IDENTITY` to `PASSWORD`:** The API returns `202 Accepted` without a password string. You must call the **Reset User** (`POST .../users/{userId}/reset`) endpoint after the update completes to generate and retrieve a new password.  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured. '
             ),
         ] = None,
         _request_timeout: Union[
@@ -6660,7 +6677,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Update User Partially
 
-        Update an user partially for an instance.
+        Update a user partially for an instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -6670,7 +6687,7 @@ class DefaultApi:
         :type instance_id: str
         :param user_id: The ID of the user. (required)
         :type user_id: int
-        :param partial_update_user_payload: The Request body containing the new information for the user. If empty request body is send via patch, then login and createdb roles are removed from user.
+        :param partial_update_user_payload: The request body containing the fields to update for the user. At least one field must be provided (an empty `{}` body is rejected with `400 Bad Request`).  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - **`authTypes` replacement:** Replaces the previous list without merging; omitting it leaves the existing authentication types unchanged. An explicit empty array (`[]`) is always rejected — `authTypes` must resolve to at least one value. - **Single active type:** Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - **Lockstep requirement:** `WORKLOAD_IDENTITY` in `authTypes` and a non-empty service account mapping in `workloadIdentityParams` must always stay in lockstep. Whichever of the two fields this request omits falls back to the user's current state:   - Sending a new `workloadIdentityParams` while omitting `authTypes` is accepted only if `WORKLOAD_IDENTITY` is already active (this is how the bound service account is swapped).   - Dropping `WORKLOAD_IDENTITY` from `authTypes` while omitting `workloadIdentityParams` is rejected if a service account mapping currently exists — you must explicitly clear it with `\"workloadIdentityParams\": null`.   - Sending both fields explicitly in the same request always overrides the fallback (`\"workloadIdentityParams\": null` is rejected if `authTypes` still contains, or when omitted currently contains, `WORKLOAD_IDENTITY`). - **Switching from `WORKLOAD_IDENTITY` to `PASSWORD`:** The API returns `202 Accepted` without a password string. You must call the **Reset User** (`POST .../users/{userId}/reset`) endpoint after the update completes to generate and retrieve a new password.  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured.
         :type partial_update_user_payload: PartialUpdateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -6712,6 +6729,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -6809,7 +6827,7 @@ class DefaultApi:
     ) -> ResetUserPasswordResponse:
         """Reset User
 
-        Reset an user from an specific instance.
+        Reset a user from a specific instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -6858,6 +6876,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -6889,7 +6908,7 @@ class DefaultApi:
     ) -> ApiResponse[ResetUserPasswordResponse]:
         """Reset User
 
-        Reset an user from an specific instance.
+        Reset a user from a specific instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -6938,6 +6957,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -6969,7 +6989,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Reset User
 
-        Reset an user from an specific instance.
+        Reset a user from a specific instance.
 
         :param project_id: The STACKIT project ID. (required)
         :type project_id: str
@@ -7018,6 +7038,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -7732,7 +7753,7 @@ class DefaultApi:
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         update_instance_protection_payload: Annotated[
             UpdateInstanceProtectionPayload,
-            Field(description="The request body with flag isDeletable. Parameter is required."),
+            Field(description="The request body containing the isDeletable flag. This parameter is required."),
         ],
         _request_timeout: Union[
             None,
@@ -7754,7 +7775,7 @@ class DefaultApi:
         :type region: str
         :param instance_id: The ID of the instance. (required)
         :type instance_id: str
-        :param update_instance_protection_payload: The request body with flag isDeletable. Parameter is required. (required)
+        :param update_instance_protection_payload: The request body containing the isDeletable flag. This parameter is required. (required)
         :type update_instance_protection_payload: UpdateInstanceProtectionPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -7815,7 +7836,7 @@ class DefaultApi:
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         update_instance_protection_payload: Annotated[
             UpdateInstanceProtectionPayload,
-            Field(description="The request body with flag isDeletable. Parameter is required."),
+            Field(description="The request body containing the isDeletable flag. This parameter is required."),
         ],
         _request_timeout: Union[
             None,
@@ -7837,7 +7858,7 @@ class DefaultApi:
         :type region: str
         :param instance_id: The ID of the instance. (required)
         :type instance_id: str
-        :param update_instance_protection_payload: The request body with flag isDeletable. Parameter is required. (required)
+        :param update_instance_protection_payload: The request body containing the isDeletable flag. This parameter is required. (required)
         :type update_instance_protection_payload: UpdateInstanceProtectionPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -7898,7 +7919,7 @@ class DefaultApi:
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         update_instance_protection_payload: Annotated[
             UpdateInstanceProtectionPayload,
-            Field(description="The request body with flag isDeletable. Parameter is required."),
+            Field(description="The request body containing the isDeletable flag. This parameter is required."),
         ],
         _request_timeout: Union[
             None,
@@ -7920,7 +7941,7 @@ class DefaultApi:
         :type region: str
         :param instance_id: The ID of the instance. (required)
         :type instance_id: str
-        :param update_instance_protection_payload: The request body with flag isDeletable. Parameter is required. (required)
+        :param update_instance_protection_payload: The request body containing the isDeletable flag. This parameter is required. (required)
         :type update_instance_protection_payload: UpdateInstanceProtectionPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -8044,7 +8065,10 @@ class DefaultApi:
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         user_id: Annotated[StrictInt, Field(description="The ID of the user.")],
         update_user_payload: Annotated[
-            UpdateUserPayload, Field(description="The Request body containing the updated infos for the user.")
+            UpdateUserPayload,
+            Field(
+                description="The request body containing the updated information for the user. This is a full replacement of the user configuration.  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - Defaults to password-only (`PASSWORD`) if `authTypes` is omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - When `authTypes` contains `WORKLOAD_IDENTITY`, `workloadIdentityParams` with at least one service account is required. - **Switching from `WORKLOAD_IDENTITY` to `PASSWORD`:** The API returns `202 Accepted` without a password string. You must call the **Reset User** (`POST .../users/{userId}/reset`) endpoint after the update completes to generate and retrieve a new password.  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured. "
+            ),
         ],
         _request_timeout: Union[
             None,
@@ -8068,7 +8092,7 @@ class DefaultApi:
         :type instance_id: str
         :param user_id: The ID of the user. (required)
         :type user_id: int
-        :param update_user_payload: The Request body containing the updated infos for the user. (required)
+        :param update_user_payload: The request body containing the updated information for the user. This is a full replacement of the user configuration.  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - Defaults to password-only (`PASSWORD`) if `authTypes` is omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - When `authTypes` contains `WORKLOAD_IDENTITY`, `workloadIdentityParams` with at least one service account is required. - **Switching from `WORKLOAD_IDENTITY` to `PASSWORD`:** The API returns `202 Accepted` without a password string. You must call the **Reset User** (`POST .../users/{userId}/reset`) endpoint after the update completes to generate and retrieve a new password.  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured.  (required)
         :type update_user_payload: UpdateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -8110,6 +8134,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -8130,7 +8155,10 @@ class DefaultApi:
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         user_id: Annotated[StrictInt, Field(description="The ID of the user.")],
         update_user_payload: Annotated[
-            UpdateUserPayload, Field(description="The Request body containing the updated infos for the user.")
+            UpdateUserPayload,
+            Field(
+                description="The request body containing the updated information for the user. This is a full replacement of the user configuration.  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - Defaults to password-only (`PASSWORD`) if `authTypes` is omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - When `authTypes` contains `WORKLOAD_IDENTITY`, `workloadIdentityParams` with at least one service account is required. - **Switching from `WORKLOAD_IDENTITY` to `PASSWORD`:** The API returns `202 Accepted` without a password string. You must call the **Reset User** (`POST .../users/{userId}/reset`) endpoint after the update completes to generate and retrieve a new password.  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured. "
+            ),
         ],
         _request_timeout: Union[
             None,
@@ -8154,7 +8182,7 @@ class DefaultApi:
         :type instance_id: str
         :param user_id: The ID of the user. (required)
         :type user_id: int
-        :param update_user_payload: The Request body containing the updated infos for the user. (required)
+        :param update_user_payload: The request body containing the updated information for the user. This is a full replacement of the user configuration.  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - Defaults to password-only (`PASSWORD`) if `authTypes` is omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - When `authTypes` contains `WORKLOAD_IDENTITY`, `workloadIdentityParams` with at least one service account is required. - **Switching from `WORKLOAD_IDENTITY` to `PASSWORD`:** The API returns `202 Accepted` without a password string. You must call the **Reset User** (`POST .../users/{userId}/reset`) endpoint after the update completes to generate and retrieve a new password.  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured.  (required)
         :type update_user_payload: UpdateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -8196,6 +8224,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
@@ -8216,7 +8245,10 @@ class DefaultApi:
         instance_id: Annotated[StrictStr, Field(description="The ID of the instance.")],
         user_id: Annotated[StrictInt, Field(description="The ID of the user.")],
         update_user_payload: Annotated[
-            UpdateUserPayload, Field(description="The Request body containing the updated infos for the user.")
+            UpdateUserPayload,
+            Field(
+                description="The request body containing the updated information for the user. This is a full replacement of the user configuration.  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - Defaults to password-only (`PASSWORD`) if `authTypes` is omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - When `authTypes` contains `WORKLOAD_IDENTITY`, `workloadIdentityParams` with at least one service account is required. - **Switching from `WORKLOAD_IDENTITY` to `PASSWORD`:** The API returns `202 Accepted` without a password string. You must call the **Reset User** (`POST .../users/{userId}/reset`) endpoint after the update completes to generate and retrieve a new password.  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured. "
+            ),
         ],
         _request_timeout: Union[
             None,
@@ -8240,7 +8272,7 @@ class DefaultApi:
         :type instance_id: str
         :param user_id: The ID of the user. (required)
         :type user_id: int
-        :param update_user_payload: The Request body containing the updated infos for the user. (required)
+        :param update_user_payload: The request body containing the updated information for the user. This is a full replacement of the user configuration.  **Authentication Types (`authTypes` & `workloadIdentityParams`):** - Defaults to password-only (`PASSWORD`) if `authTypes` is omitted. - Currently only one authentication type can be active at a time (`PASSWORD` and `WORKLOAD_IDENTITY` together in the same array are rejected). - When `authTypes` contains `WORKLOAD_IDENTITY`, `workloadIdentityParams` with at least one service account is required. - **Switching from `WORKLOAD_IDENTITY` to `PASSWORD`:** The API returns `202 Accepted` without a password string. You must call the **Reset User** (`POST .../users/{userId}/reset`) endpoint after the update completes to generate and retrieve a new password.  ⚠️ **Note:** Workload Identity Federation (`WORKLOAD_IDENTITY`) is only supported on instances running **PostgreSQL 18 or newer** and is only enabled for allowlisted projects/organizations. Referenced service accounts must belong to the same organization as the instance and have a Federated Identity configured.  (required)
         :type update_user_payload: UpdateUserPayload
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -8282,6 +8314,7 @@ class DefaultApi:
             "401": "Error",
             "403": "Error",
             "404": "Error",
+            "412": "Error",
             "422": "ValidationError",
             "423": "Error",
             "500": "Error",
