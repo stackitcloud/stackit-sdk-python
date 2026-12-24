@@ -78,9 +78,9 @@ class KeyAuth(AuthBase):
 
     def __call__(self, r: Request) -> Request:
         with self.lock:
-            if self.refresh_future is not None and self.refresh_future.done():
-                self.refresh_future.result()
             if self.__is_token_expired(self.access_token):
+                # A failed refresh is not final, e.g. the token endpoint may be available again. Therefore,
+                # start a new one. If it fails as well, waiting for it below raises the error.
                 if self.refresh_future is None or self.refresh_future.done():
                     self.refresh_future = self.executor.submit(self.__refresh_token)
                 refresh_future = self.refresh_future
@@ -152,8 +152,8 @@ class KeyAuth(AuthBase):
                 with self.lock:
                     if self._stop.is_set():
                         return
-                    if self.refresh_future is not None and self.refresh_future.done():
-                        self.refresh_future.result()
+                    # Do not raise the error of a failed refresh here, it would end this thread. The next
+                    # interval tries again, and requests report the error if they need a new token.
                     if self.__is_token_expired(self.access_token) and (
                         self.refresh_future is None or self.refresh_future.done()
                     ):
