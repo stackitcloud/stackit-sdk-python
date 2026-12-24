@@ -253,6 +253,57 @@ class TestAuth:
             auth = Authorization(config)
             assert type(auth.auth_method) is KeyAuth
 
+    @pytest.mark.parametrize("as_json", [True, False])
+    @pytest.mark.parametrize("separate_private_key", [True, False])
+    def test_keys_given_in_configuration_are_used(
+        self,
+        as_json,
+        separate_private_key,
+        empty_credentials_file_json,
+        service_account_key_file_json,
+        private_key_file,
+        access_token_post_request,
+    ):
+        content = json.loads(service_account_key_file_json)
+        content["credentials"].pop("privateKey", None)
+        if not separate_private_key:
+            content["credentials"]["privateKey"] = private_key_file
+        key = json.dumps(content)
+        if not as_json:
+            key = ServiceAccountKey.model_validate_json(key)
+
+        with patch("builtins.open", mock_open(read_data=empty_credentials_file_json)):
+            config = Configuration(
+                service_account_key=key,
+                private_key=private_key_file if separate_private_key else None,
+            )
+            auth = Authorization(config)
+
+        assert type(auth.auth_method) is KeyAuth
+        assert auth.auth_method.service_account_key.credentials.private_key == private_key_file
+        if separate_private_key and not as_json:
+            assert key.credentials.private_key is None  # the given object is not modified
+        auth.auth_method.close()
+
+    def test_keys_given_in_configuration_take_precedence_over_paths(
+        self, empty_credentials_file_json, service_account_key_file_json, private_key_file, access_token_post_request
+    ):
+        with patch("builtins.open", mock_open(read_data=empty_credentials_file_json)) as mocked_open:
+            config = Configuration(
+                service_account_key=service_account_key_file_json,
+                service_account_key_path=DEFAULT_SERVICE_ACCOUNT_KEY_PATH,
+                private_key=private_key_file,
+                private_key_path=DEFAULT_PRIVATE_KEY_PATH,
+            )
+            auth = Authorization(config)
+
+        opened = [str(call.args[0]) for call in mocked_open.call_args_list]
+        assert DEFAULT_SERVICE_ACCOUNT_KEY_PATH not in opened
+        assert DEFAULT_PRIVATE_KEY_PATH not in opened
+        assert auth.private_key == private_key_file
+        assert type(auth.auth_method) is KeyAuth
+        auth.auth_method.close()
+
     def test_invalid_credentials_file_is_rejected(self, credentials_file_json):
         malformed_json = credentials_file_json.replace(":", "=")
         with patch("builtins.open", mock_open(read_data=malformed_json)):

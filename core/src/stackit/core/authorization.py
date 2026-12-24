@@ -1,7 +1,7 @@
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Union
 
 from requests.auth import AuthBase
 
@@ -62,16 +62,27 @@ class Authorization:
             if configuration.private_key_path is not None
             else credentials.private_key_path
         )
+        self.service_account_key = self.__parse_service_account_key(configuration.service_account_key)
+        self.private_key = configuration.private_key
         self.auth_method = configuration.custom_auth
         self.token_endpoint = configuration.token_endpoint
         self.__read_keys()
         self.auth_method = self.__get_authentication()
 
+    @staticmethod
+    def __parse_service_account_key(key: Union[ServiceAccountKey, str, None]) -> Optional[ServiceAccountKey]:
+        if isinstance(key, str):
+            return ServiceAccountKey.model_validate_json(key)
+        if key is not None:
+            # The private key may get integrated later, do not modify the object of the caller
+            return key.model_copy(deep=True)
+        return None
+
     def __read_keys(self):
         if self.service_account_key_path and self.service_account_key is None:
             service_account_key_json = self.__read_key_file(self.service_account_key_path)
             self.service_account_key = ServiceAccountKey.model_validate_json(service_account_key_json)
-        if self.private_key_path:
+        if self.private_key_path and self.private_key is None:
             self.private_key = self.__read_key_file(self.private_key_path)
         # Integrate any private key into the service account key
         if (
