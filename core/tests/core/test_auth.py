@@ -331,7 +331,9 @@ class TestKeyAuth:
 
             assert exc_info.value.__cause__ is refresh_error
             assert auth.refresh_future.done()
-            assert mock_post.call_count == KeyAuth.MAX_REFRESH_RETRIES
+            # An earlier failure is not reported again, the call tries to refresh the token itself
+            refreshes = 2 if refresh_already_failed else 1
+            assert mock_post.call_count == refreshes * KeyAuth.MAX_REFRESH_RETRIES
             mock_post.assert_called_with(
                 auth.token_endpoint,
                 data={"grant_type": "refresh_token", "refresh_token": auth.refresh_token},
@@ -339,6 +341,65 @@ class TestKeyAuth:
             )
             assert auth.access_token == original_token
             assert "Authorization" not in request.headers
+
+    def test_call_recovers_after_failed_token_refresh(self):
+        auth = object.__new__(KeyAuth)
+        auth.lock = Lock()
+        auth.access_token = jwt.encode({"exp": 0}, "x" * 32, algorithm="HS256")
+        auth.refresh_token = jwt.encode({"exp": 4_000_000_000}, "x" * 32, algorithm="HS256")
+        auth.token_endpoint = KeyAuth.DEFAULT_TOKEN_ENDPOINT
+        auth.refresh_future = None
+        auth._stop = Event()
+        fresh_token = jwt.encode({"exp": 4_000_000_000}, "x" * 32, algorithm="HS256")
+        response = Mock()
+        response.json.return_value = {"access_token": fresh_token}
+        request = Request("GET", "https://example.com")
+
+        with (
+            ThreadPoolExecutor(max_workers=1) as executor,
+            patch("stackit.core.auth_methods.key_auth.requests.post") as mock_post,
+        ):
+            auth.executor = executor
+            mock_post.side_effect = requests.RequestException("refresh failed")
+            with pytest.raises(requests.RequestException, match="Token refresh failed after retries"):
+                auth(request)
+
+            # The token endpoint is available again
+            mock_post.side_effect = None
+            mock_post.return_value = response
+            auth(request)
+
+        assert request.headers["Authorization"] == f"Bearer {fresh_token}"
+
+    def test_refresh_thread_survives_failed_token_refresh(self):
+        auth = object.__new__(KeyAuth)
+        auth.lock = Lock()
+        auth.access_token = jwt.encode({"exp": 0}, "x" * 32, algorithm="HS256")
+        auth.refresh_token = jwt.encode({"exp": 4_000_000_000}, "x" * 32, algorithm="HS256")
+        auth.token_endpoint = KeyAuth.DEFAULT_TOKEN_ENDPOINT
+        auth.refresh_future = None
+        auth._stop = Event()
+        fresh_token = jwt.encode({"exp": 4_000_000_000}, "x" * 32, algorithm="HS256")
+        response = Mock()
+        response.json.return_value = {"access_token": fresh_token}
+        failures = [requests.RequestException("refresh failed")] * KeyAuth.MAX_REFRESH_RETRIES
+
+        with (
+            ThreadPoolExecutor(max_workers=1) as executor,
+            patch.object(KeyAuth, "TOKEN_EXPIRY_CHECK_INTERVAL", timedelta(milliseconds=10)),
+            patch("stackit.core.auth_methods.key_auth.requests.post", side_effect=[*failures, response]),
+        ):
+            auth.executor = executor
+            auth._KeyAuth__start_token_refresh_task()
+            try:
+                deadline = time.monotonic() + 5
+                while auth.access_token != fresh_token and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                assert auth.access_token == fresh_token
+                assert auth._refresh_thread.is_alive()
+            finally:
+                auth._stop.set()
+                auth._refresh_thread.join(timeout=5)
 
     def test_token_is_expired_before_expiration_with_leeway(self):
         auth = object.__new__(KeyAuth)
