@@ -40,7 +40,8 @@ class UpdateTargetPoolPayload(BaseModel):
         alias="targetPort",
     )
     targets: Optional[List[Target]] = Field(
-        default=None, description="List of all targets which will be used in the pool. Limited to 250."
+        default=None,
+        description="List of all targets which will be used in the pool. Limited to 250 per pool and 5000 in total across all target pools.",
     )
     tls_config: Optional[TlsConfig] = Field(default=None, alias="tlsConfig")
     __properties: ClassVar[List[str]] = ["activeHealthCheck", "name", "targetPort", "targets", "tlsConfig"]

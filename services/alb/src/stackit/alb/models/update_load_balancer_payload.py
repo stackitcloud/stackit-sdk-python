@@ -87,7 +87,7 @@ class UpdateLoadBalancerPayload(BaseModel):
     status: Optional[StrictStr] = None
     target_pools: Optional[List[TargetPool]] = Field(
         default=None,
-        description="List of all target pools which will be used in the Application Load Balancer. Limited to 20.",
+        description="List of all target pools which will be used in the Application Load Balancer. Limited to 100.",
         alias="targetPools",
     )
     target_security_group: Optional[SecurityGroup] = Field(
